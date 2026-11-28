@@ -1,6 +1,7 @@
 // All page copy and contact data. Source: Figma "Concept" desktop sections (EN).
 // Sections render text ONLY from this file. Do not hardcode copy in components.
 // Links intentionally go nowhere for now: use LINK ("#") everywhere.
+import { nbsp } from '../lib/nbsp';
 
 export const LINK = '#';
 
@@ -236,3 +237,23 @@ export const footer = {
   privacy: 'Privacy policy',
   langs: 'RU · EN · KA',
 };
+
+function applyNbsp(value: unknown): void {
+  if (Array.isArray(value)) {
+    value.forEach((item, index) => {
+      if (typeof item === 'string') value[index] = nbsp(item);
+      else applyNbsp(item);
+    });
+  } else if (value && typeof value === 'object') {
+    Object.entries(value).forEach(([childKey, child]) => {
+      if (typeof child === 'string') {
+        if (!['href', 'phone', 'email'].includes(childKey) && child !== LINK) {
+          (value as Record<string, unknown>)[childKey] = nbsp(child);
+        }
+      } else applyNbsp(child);
+    });
+  }
+}
+
+[contacts, nav, header, hero, about, services, houses, investors, location, payment, faq, contactsSection, footer]
+  .forEach((section) => applyNbsp(section));
