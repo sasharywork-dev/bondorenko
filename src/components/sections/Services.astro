@@ -1,0 +1,163 @@
+---
+import { Image } from 'astro:assets';
+import { LINK, services } from '../../data/content';
+import { splitArrow } from '../../lib/text';
+import TextLink from '../ui/TextLink.astro';
+import step1 from '../../assets/img/step-1.png';
+import step2 from '../../assets/img/step-2.png';
+import step3 from '../../assets/img/step-3.png';
+import step4 from '../../assets/img/step-4.png';
+import step5 from '../../assets/img/step-5.png';
+
+const images = { 'step-1': step1, 'step-2': step2, 'step-3': step3, 'step-4': step4, 'step-5': step5 };
+const cta = splitArrow(services.cta);
+---
+
+<section id="services" aria-labelledby="services-title">
+  <div class="services container">
+    <header class="section-intro grid-2">
+      <div class="heading">
+        <p class="eyebrow">{services.eyebrow}</p>
+        <h2 class="t-display pre-line" id="services-title">{services.h2}</h2>
+      </div>
+      <p class="intro-description t-l">{services.description}</p>
+    </header>
+    <ol>
+      {services.steps.map((step) => (
+        <li class="step grid-2">
+          <h3 class="step-title t-h3">{step.title}</h3>
+          <div class="step-copy">
+            <p class="t-l">{step.text}</p>
+            <p class="duration t-m">{step.duration}</p>
+          </div>
+          <Image
+            src={images[step.image as keyof typeof images]}
+            alt=""
+            class="sketch"
+            widths={[360, 563, 720, 1126]}
+            sizes="(max-width: 595px) calc(100vw - 32px), (max-width: 899px) 563px, (max-width: 1440px) 39.1vw, 563px"
+            loading="lazy"
+          />
+          <span class="step-number" aria-hidden="true">{step.n}</span>
+        </li>
+      ))}
+    </ol>
+    <div class="estimate">
+      <p class="t-l">{services.priceLine}</p>
+      <TextLink href={LINK} arrow={cta.arrow}>{cta.label}</TextLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-block: var(--sec-pad);
+  }
+
+  #services { position: relative; }
+  #services::after { content: ''; position: absolute; left: var(--pad); right: var(--pad); bottom: 0; border-bottom: 1px solid var(--line); }
+
+  .section-intro { margin-bottom: clamp(140px, 20.17vw, 291px); }
+
+  .heading {
+    display: grid;
+    gap: 24px;
+  }
+
+  .intro-description {
+    justify-self: end;
+    width: min(100%, clamp(360px, 38.61vw, 556px));
+    padding-top: 32px;
+  }
+
+  .step {
+    grid-template-areas:
+      'title copy'
+      'number image';
+    row-gap: clamp(40px, 4.44vw, 64px);
+    border-top: 1px solid var(--line);
+    padding-block: 20px clamp(36px, 3.96vw, 57px);
+  }
+
+  .step-title { grid-area: title; }
+
+  .step-copy {
+    grid-area: copy;
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    max-width: clamp(360px, 36.11vw, 520px);
+  }
+
+  .duration { color: var(--gray-2); }
+
+  @media (width >= 900px) {
+    .step-copy .t-l { line-height: 1.19; }
+  }
+
+  .sketch {
+    grid-area: image;
+    width: min(100%, 39.1vw, 563px);
+    height: auto;
+    aspect-ratio: 563 / 324;
+    object-fit: cover;
+  }
+
+  .step-number {
+    grid-area: number;
+    align-self: center;
+    color: var(--number);
+    font-size: clamp(144px, 15vw, 216px);
+    line-height: 1;
+  }
+
+  .estimate {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    padding-top: clamp(40px, 4.44vw, 64px);
+  }
+
+  @media (width < 900px) {
+    #services::after { display: none; }
+
+    .section-intro { gap: 16px; margin-bottom: 65px; }
+    .heading { gap: 16px; }
+    .intro-description { justify-self: start; width: 100%; padding-top: 0; }
+
+    .step {
+      grid-template-areas: 'title' 'copy' 'image' 'number';
+      grid-template-rows: auto auto 1fr auto;
+      row-gap: 16px;
+      min-height: 100svh;
+      padding-block: 20px 48px;
+    }
+
+    .step-copy { gap: 8px; max-width: none; }
+
+    .sketch {
+      align-self: center;
+      width: min(100%, 563px);
+      justify-self: center;
+      aspect-ratio: auto;
+      object-fit: contain;
+    }
+
+    .step-number {
+      align-self: end;
+      font-size: 240px;
+      line-height: 0.8;
+    }
+
+    .estimate {
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 60px;
+    }
+
+    .estimate p { font-size: 20px; }
+  }
+</style>

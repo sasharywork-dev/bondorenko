@@ -1,0 +1,58 @@
+---
+import { contacts, contactsSection } from '../../data/content';
+import Icon from '../ui/Icon.astro';
+---
+
+<a class="sticky-whatsapp" id="sticky-whatsapp" href={contacts.whatsapp} aria-label={contactsSection.whatsapp.title} data-hidden>
+  <Icon name="whatsapp" />
+</a>
+
+<style>
+  .sticky-whatsapp { display: none; }
+
+  @media (width < 900px) {
+    .sticky-whatsapp {
+      position: fixed;
+      z-index: 2;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--white);
+      font-size: 28px;
+    }
+
+    .sticky-whatsapp[data-hidden] { display: none; }
+
+    .sticky-whatsapp:hover {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .sticky-whatsapp:active { color: var(--gray); }
+
+    .sticky-whatsapp:focus-visible {
+      outline-color: var(--white);
+      outline-offset: -4px;
+    }
+
+    .sticky-whatsapp:hover:focus-visible { outline-color: var(--ink); }
+  }
+</style>
+
+<script>
+  // Show the button only after the hero has scrolled out of view, so it never covers the hero CTA.
+  const button = document.getElementById('sticky-whatsapp');
+  const hero = document.getElementById('hero');
+  if (button && hero) {
+    new IntersectionObserver(([entry]) => {
+      button.toggleAttribute('data-hidden', entry.isIntersecting);
+    }).observe(hero);
+  } else {
+    button?.removeAttribute('data-hidden');
+  }
+</script>

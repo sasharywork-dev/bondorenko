@@ -1,0 +1,128 @@
+@import '@fontsource/host-grotesk/400.css';
+
+/* ===== Tokens (Figma "Concept") ===== */
+:root {
+  --ink: #212121;
+  --black: #000000;
+  --white: #ffffff;
+  --gray: #666666; /* secondary text */
+  --gray-2: #787878; /* durations, notes */
+  --line: #bfbfbf; /* 1px dividers, muted text on dark, footer links */
+  --light: #f2f2f2; /* light cards */
+  --number: #e6e6e6; /* big step numbers, hover on white buttons */
+
+  --font: 'Host Grotesk', system-ui, sans-serif;
+  --tracking: -0.03em;
+
+  /* Layout: desktop grid = 20px side padding, 2 columns, 20px gap (Figma 1440: cols 690 + 690). */
+  --pad: 20px;
+  --gap: 20px;
+
+  /* Type scale. Desktop values scale with viewport between 1024 and 1440 (vw = px / 1440), capped at the Figma value. */
+  --fs-display: clamp(64px, 6.95vw, 100px); /* H1 / H2, lh 1.0 */
+  --fs-h3: clamp(36px, 3.33vw, 48px); /* card / step titles, lh 1.0 */
+  --fs-h4: clamp(32px, 2.78vw, 40px); /* contacts card titles */
+  --fs-l: clamp(24px, 2.22vw, 32px); /* descriptions, lh 1.2 */
+  --fs-m: clamp(18px, 1.6vw, 23px); /* body, rows, links, buttons, lh 1.2 */
+  --fs-s: 18px; /* consent */
+  --sec-pad: clamp(100px, 9.72vw, 140px); /* section top/bottom padding */
+}
+
+@media (max-width: 899px) {
+  :root {
+    --pad: 16px;
+    --gap: 12px;
+    --fs-display: 48px;
+    --fs-h3: 28px;
+    --fs-h4: 28px;
+    --fs-l: 18px;
+    --fs-m: 16px;
+    --fs-s: 14px;
+    --sec-pad: 80px;
+  }
+}
+
+/* ===== Reset ===== */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; }
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 400;
+  letter-spacing: var(--tracking);
+  line-height: 1.2;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3, h4, h5, h6, strong, b { font-weight: inherit; }
+/* letter-spacing in em must be recomputed per element, not inherited as px */
+*, *::before, *::after { letter-spacing: var(--tracking); }
+ul, ol { list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ===== Layout helpers ===== */
+.container { padding-inline: var(--pad); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
+@media (max-width: 899px) { .grid-2 { grid-template-columns: 1fr; } }
+.pre-line { white-space: pre-line; } /* renders \n from content.ts as line breaks */
+
+/* ===== Type ===== */
+.t-display { font-size: var(--fs-display); line-height: 1; }
+.t-h3 { font-size: var(--fs-h3); line-height: 1; }
+.t-h4 { font-size: var(--fs-h4); line-height: 1; }
+.t-l { font-size: var(--fs-l); line-height: 1.2; }
+.t-m { font-size: var(--fs-m); line-height: 1.2; }
+.t-s { font-size: var(--fs-s); line-height: 1.2; }
+.eyebrow { font-size: var(--fs-m); line-height: 1.2; color: var(--gray); }
+.muted { color: var(--gray); }
+
+/* ===== Focus (keyboard) ===== */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.on-dark :focus-visible { outline-color: var(--white); }
+
+/* ===== Buttons (see design/buttons-states.png). No transitions for now. =====
+   primary   : ink fill, white text      -> hover: white fill, ink text, ink border
+   secondary : ink 1px outline, ink text -> hover: ink fill, white text; pressed: black fill
+   inverse   : white fill (on dark)      -> hover: ink fill, white text, white outline
+   photo     : white fill (on photo)     -> hover: ink fill, white text
+*/
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  padding: 23px 31px; border: 1px solid transparent; border-radius: 0; /* 24/32 incl. 1px border */
+  font-size: var(--fs-m); line-height: 1.2; cursor: pointer; white-space: nowrap;
+  background: none;
+}
+.btn--block { display: flex; width: 100%; }
+.btn__arrow { width: 0.75em; height: 0.75em; }
+.btn__icon { width: 1.2em; height: 1.2em; flex: none; }
+.btn--primary { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.btn--primary:is(:hover, :active) { background: var(--white); color: var(--ink); }
+.btn--secondary { color: var(--ink); border-color: var(--ink); }
+.btn--secondary:is(:hover, :active) { background: var(--ink); color: var(--white); }
+.btn--secondary:active { background: var(--black); border-color: var(--black); color: var(--white); }
+.btn--inverse { background: var(--white); color: var(--ink); border-color: var(--white); }
+.btn--inverse:is(:hover, :active) { background: var(--ink); color: var(--white); }
+.btn--photo { background: var(--white); color: var(--ink); border-color: var(--white); }
+.btn--photo:is(:hover, :active) { background: var(--ink); color: var(--white); border-color: var(--ink); }
+.btn:active > * { opacity: 0.7; }
+@media (max-width: 899px) {
+  .btn { padding: 17px 23px; }
+}
+
+/* ===== Text links: no underline at rest, underline on hover ===== */
+.link { display: inline; font-size: var(--fs-m); line-height: 1.2; }
+.link__arrow { display: inline-block; width: 0.75em; height: 0.75em; vertical-align: -0.08em; }
+.link:hover .link__label { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.link:active { color: var(--gray); }
+.on-dark .link { color: var(--line); }
+.on-dark .link:hover { color: var(--white); }

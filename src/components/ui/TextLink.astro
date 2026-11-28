@@ -1,0 +1,10 @@
+---
+// Text link. Pass the label WITHOUT the trailing arrow; set arrow to show "→".
+// Content strings in content.ts end with " →": use splitArrow() from ../../lib/text.
+interface Props { href?: string; arrow?: boolean; class?: string }
+const { href = '#', arrow = false, class: cls } = Astro.props;
+import Icon from './Icon.astro';
+---
+<a href={href} class:list={['link', cls]}>
+  <span class="link__label"><slot /></span>{arrow && <>{' '}<Icon name="arrow-right" class="link__arrow" /></>}
+</a>

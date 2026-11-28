@@ -1,0 +1,52 @@
+---
+import TextLink from '../ui/TextLink.astro';
+import { splitArrow } from '../../lib/text';
+import { faq } from '../../data/content';
+const cta = splitArrow(faq.cta);
+---
+<section id="faq" class="container grid-2 faq">
+  <div>
+    <p class="eyebrow">{faq.eyebrow}</p>
+    <h2 class="t-display pre-line">{faq.h2}</h2>
+  </div>
+  <div class="list">
+    {faq.items.map((item, i) => (
+      <details open={i === 0}>
+        <summary class="t-l">
+          <span>{item.q}</span>
+          <span class="sign" aria-hidden="true" />
+        </summary>
+        <p class="answer t-m muted">{item.a}</p>
+      </details>
+    ))}
+    <div class="cta"><TextLink arrow={cta.arrow}>{cta.label}</TextLink></div>
+  </div>
+</section>
+
+<style>
+  .faq { max-width: 1440px; margin-inline: auto; padding-block: calc(var(--sec-pad) - 52px) var(--sec-pad); }
+  .eyebrow { margin-bottom: 24px; }
+  .list { padding-top: 52px; }
+  details { border-top: 1px solid var(--line); }
+  summary {
+    display: flex; justify-content: space-between; gap: 20px;
+    padding: 20px 0 24px; list-style: none; cursor: pointer;
+  }
+  summary::-webkit-details-marker { display: none; }
+  details[open] summary { padding-bottom: 16px; }
+  .sign { flex: none; }
+  .sign::before { content: '+'; }
+  details[open] .sign::before { content: '–'; }
+  .answer { max-width: 580px; padding-bottom: 24px; }
+  .cta { margin-top: 40px; }
+
+  @media (max-width: 899px) {
+    .faq { padding-block: var(--sec-pad); }
+    .eyebrow { margin-bottom: 16px; }
+    .list { padding-top: 40px; }
+    summary { padding: 18px 0; }
+    details[open] summary { padding-bottom: 12px; }
+    details:last-of-type { border-bottom: 1px solid var(--line); }
+    .answer { max-width: none; padding-bottom: 18px; }
+  }
+</style>

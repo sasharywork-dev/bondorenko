@@ -1,0 +1,81 @@
+---
+import { getImage } from 'astro:assets';
+import village from '../../assets/img/investors.jpg';
+import villageMobile from '../../assets/img/investors-mobile.jpg';
+
+// Art direction: narrow crop on phones, wide crop on desktop.
+const desktop = await getImage({ src: village, widths: [1280, 1920, 2560], format: 'webp' });
+const mobile = await getImage({ src: villageMobile, widths: [400, 800], format: 'webp' });
+import Button from '../ui/Button.astro';
+import { investors, LINK } from '../../data/content';
+---
+<section id="investors" class="investors">
+  <picture>
+    <source media="(max-width: 899px)" srcset={mobile.srcSet.attribute} sizes="100vw" />
+    <img class="bg" src={desktop.src} srcset={desktop.srcSet.attribute} sizes="100vw"
+      width={village.width} height={village.height} alt="" loading="lazy" decoding="async" />
+  </picture>
+  <div class="container grid-2 inner">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">{investors.eyebrow}</p>
+        <h2 class="t-display pre-line">{investors.h2}</h2>
+      </div>
+      <p class="caption">{investors.caption}</p>
+    </div>
+    <div class="panel">
+      <div>
+        <p class="yield">{investors.yield}</p>
+        <p class="yield-label">{investors.yieldLabel}</p>
+      </div>
+      <dl class="t-m">
+        {investors.rows.map((row) => (
+          <div class="row">
+            <dt>{row.label}</dt>
+            <dd class="muted">{row.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <Button href={LINK} block>{investors.cta}</Button>
+      <p class="footnote muted">{investors.footnote}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .investors { position: relative; background: var(--ink); }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .investors::before {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 45%);
+  }
+  .inner {
+    position: relative; z-index: 2; max-width: 1440px; margin-inline: auto;
+    min-height: clamp(720px, 70.28vw, 1012px); padding-block: 60px 20px;
+  }
+  .intro { display: flex; flex-direction: column; justify-content: space-between; color: var(--white); }
+  .intro .eyebrow { color: rgb(255 255 255 / 0.8); margin-bottom: 24px; }
+  .caption { font-size: var(--fs-m); color: var(--white); text-shadow: 0 1px 3px rgb(0 0 0 / 0.6); }
+  .panel {
+    align-self: end; display: flex; flex-direction: column; gap: 32px;
+    padding: 32px; background: var(--white);
+  }
+  .yield { font-size: clamp(90px, 9.72vw, 140px); line-height: 0.9; margin-bottom: 12px; white-space: nowrap; }
+  .yield-label { font-size: var(--fs-l); }
+  .row {
+    display: grid; grid-template-columns: 1fr 1.25fr; column-gap: 20px;
+    padding: 16px 0 20px; border-top: 1px solid var(--line);
+  }
+  .footnote { font-size: var(--fs-m); }
+
+  @media (max-width: 899px) {
+    .bg { object-position: 50% 50%; }
+    .inner { min-height: 0; padding-block: 60px 16px; }
+    .caption { margin-top: 247px; font-size: 14px; }
+    .panel { margin-top: 24px; padding: 20px; gap: 20px; }
+    .yield { font-size: 72px; margin-bottom: 20px; }
+    .yield-label { font-size: 20px; }
+    .row { grid-template-columns: 120px 1fr; column-gap: 12px; padding: 14px 0; }
+    .footnote { font-size: 14px; }
+  }
+</style>

@@ -1,0 +1,145 @@
+---
+import { getImage } from 'astro:assets';
+import village from '../../assets/img/village.jpg';
+import villageMobile from '../../assets/img/hero-mobile.jpg';
+import { hero, LINK } from '../../data/content';
+import Button from '../ui/Button.astro';
+import Header from './Header.astro';
+
+// Art direction: portrait crop on phones, full frame on desktop.
+const desktop = await getImage({ src: village, widths: [1280, 1600, 1920, 2560], format: 'webp' });
+const mobile = await getImage({ src: villageMobile, widths: [500, 750, 1000], format: 'webp' });
+---
+
+<section class="hero on-dark" id="hero" aria-labelledby="hero-title">
+  <picture>
+    <source media="(max-width: 899px)" srcset={mobile.srcSet.attribute} sizes="100vw" />
+    <img
+      class="photo"
+      src={desktop.src}
+      srcset={desktop.srcSet.attribute}
+      sizes="100vw"
+      width={village.width}
+      height={village.height}
+      alt=""
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </picture>
+  <Header />
+  <div class="hero-content">
+    <h1 class="t-display pre-line" id="hero-title">{hero.h1}</h1>
+    <div class="hero-actions">
+      <p>{hero.lead}</p>
+      <Button variant="photo" href={LINK} arrow="↓" block class="hero-cta">{hero.cta}</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: end;
+    min-height: clamp(700px, 100vh, 900px);
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .photo,
+  .hero::before,
+  .hero::after {
+    position: absolute;
+    z-index: -1;
+    inset-inline: 0;
+  }
+
+  .photo {
+    z-index: -3;
+    inset-block: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero::before,
+  .hero::after {
+    content: '';
+    inset-block: 50% 0;
+    pointer-events: none;
+  }
+
+  .hero::before {
+    z-index: -2;
+    backdrop-filter: blur(24px);
+    mask-image: linear-gradient(to bottom, transparent 30%, black 65%);
+  }
+
+  .hero::after {
+    background: linear-gradient(to bottom, transparent 55%, rgb(0 0 0 / 35%));
+  }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: minmax(0, 60.25fr) minmax(0, 39.75fr);
+    align-items: end;
+    margin-inline: auto;
+    padding: 100px 32px 40px;
+    width: min(100%, 1440px);
+  }
+
+  h1 {
+    line-height: 0.92;
+  }
+
+  .hero-actions {
+    display: grid;
+    gap: 16px;
+    max-width: 316px;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  .hero-actions p { max-width: 300px; }
+
+  .hero-actions :global(.hero-cta) {
+    justify-content: space-between;
+    padding: 15px 17px;
+    font-size: 16px;
+  }
+
+  @media (width < 900px) {
+    .hero { min-height: clamp(640px, 100svh, 780px); }
+
+    .hero::before {
+      backdrop-filter: blur(16px);
+      mask-image: linear-gradient(to bottom, transparent 54%, black 84%);
+    }
+
+    .hero::after {
+      background: linear-gradient(to bottom, transparent 45%, rgb(0 0 0 / 62%));
+    }
+
+    .hero-content {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding: 80px var(--pad) 24px;
+    }
+
+    h1 {
+      font-size: clamp(41px, 12.31vw, 48px);
+      line-height: 1;
+    }
+
+    .hero-actions {
+      gap: 20px;
+      max-width: none;
+      line-height: 1.3;
+    }
+
+
+    .hero-actions :global(.hero-cta) { padding-block: 17px; }
+  }
+</style>

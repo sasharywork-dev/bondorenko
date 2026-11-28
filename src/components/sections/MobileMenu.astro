@@ -1,0 +1,149 @@
+---
+import Button from '../ui/Button.astro';
+import { contacts, contactsSection, header, LINK, nav } from '../../data/content';
+---
+
+<dialog class="mobile-menu on-dark" id="mobile-menu" aria-label={header.menu}>
+  <div class="menu-content">
+    <header class="menu-header">
+      <a href={LINK}>{header.logo}</a>
+      <button type="button" id="mobile-menu-close" autofocus>{header.close}</button>
+    </header>
+    <nav aria-label={header.menu}>
+      <ul>
+        {nav.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="menu-contacts">
+      <Button variant="inverse" href={contacts.whatsapp} icon="whatsapp" block>{contactsSection.whatsapp.title}</Button>
+      <Button variant="secondary" href={contacts.telegram} icon="telegram" block class="menu-telegram">{contactsSection.telegram.title}</Button>
+      <a class="phone" href={LINK}>{contacts.phone}</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('#mobile-menu');
+  const toggle = document.querySelector<HTMLButtonElement>('#mobile-menu-toggle');
+  const close = document.querySelector<HTMLButtonElement>('#mobile-menu-close');
+
+  if (menu && toggle && close) {
+    const desktop = window.matchMedia('(width >= 900px)');
+
+    toggle.addEventListener('click', () => {
+      menu.showModal();
+      toggle.setAttribute('aria-expanded', 'true');
+    });
+
+    close.addEventListener('click', () => menu.close());
+    menu.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a')) menu.close();
+    });
+
+    menu.addEventListener('close', () => {
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+
+    desktop.addEventListener('change', () => {
+      if (desktop.matches && menu.open) menu.close();
+    });
+  }
+</script>
+
+<style>
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  :global(html:has(#mobile-menu[open])) { overflow: hidden; }
+
+  .menu-content {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 8px var(--pad) max(24px, env(safe-area-inset-bottom));
+  }
+
+  .menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 15px;
+  }
+
+  .menu-header button {
+    padding: 0 0 0 12px;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+
+  nav { margin-block: 42px 32px; }
+
+  nav a {
+    display: block;
+    padding-block: 12px 11px;
+    border-top: 1px solid rgb(255 255 255 / 15%);
+    font-size: 24px;
+    line-height: 29px;
+  }
+
+  nav li:last-child a { border-bottom: 1px solid rgb(255 255 255 / 15%); }
+
+  .menu-header button:hover,
+  .menu-content a:not(:global(.btn)):hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .menu-header button:active,
+  .menu-content a:not(:global(.btn)):active { opacity: 0.7; }
+
+  .menu-contacts {
+    margin-top: auto;
+    display: grid;
+    gap: 12px;
+    text-align: center;
+    font-size: 18px;
+  }
+
+  .menu-contacts :global(.btn) {
+    min-height: 58px;
+    padding-block: 16px;
+    font-size: inherit;
+  }
+
+  .menu-contacts :global(.btn__icon) { font-size: 20px; }
+
+  .menu-contacts :global(.menu-telegram) {
+    min-height: 60px;
+    color: var(--white);
+    border-color: var(--white);
+  }
+
+  .menu-contacts :global(.menu-telegram:hover) {
+    color: var(--ink);
+    background: var(--white);
+  }
+
+  .menu-contacts :global(.menu-telegram:active) { background: var(--number); color: var(--ink); }
+
+  .phone { color: rgb(255 255 255 / 60%); }
+
+  @media (width >= 900px) {
+    .mobile-menu { display: none; }
+  }
+</style>

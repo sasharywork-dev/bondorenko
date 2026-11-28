@@ -1,0 +1,148 @@
+---
+import { Image } from 'astro:assets';
+import forest from '../../assets/img/house-forest.jpg';
+import terrace from '../../assets/img/house-terrace.jpg';
+
+const photos = [forest, terrace];
+import { houses, LINK } from '../../data/content';
+import { splitArrow } from '../../lib/text';
+import TextLink from '../ui/TextLink.astro';
+
+const reports = splitArrow(houses.link);
+---
+
+<section class="houses container" id="houses" aria-labelledby="houses-title">
+  <header class="section-intro grid-2">
+    <h2 class="t-display" id="houses-title">{houses.h2}</h2>
+    <div class="intro-copy">
+      <p class="t-l">{houses.description}</p>
+      <TextLink href={LINK} arrow={reports.arrow}>{reports.label}</TextLink>
+    </div>
+  </header>
+  <div class="house-grid grid-2">
+    {houses.items.map((house, index) => (
+      <article class:list={['house', index === 0 ? 'forest' : 'terrace']}>
+        <div class="house-photo">
+          <Image
+            src={photos[index]}
+            alt={house.alt}
+            widths={[360, 720, 1037]}
+            sizes="(max-width: 899px) calc(100vw - 32px), (max-width: 1440px) 48vw, 690px"
+            loading="lazy"
+          />
+        </div>
+        <div class="house-meta">
+          <h3 class="t-h3">{house.name}</h3>
+          <div class="house-info">
+            <p class="t-m">{house.specs}</p>
+            <ul class="details t-m">
+              {house.details.map((detail) => <li>{detail}</li>)}
+            </ul>
+            <ul class="house-links">
+              {[house.view, house.tour].map((link) => {
+                const { label, arrow } = splitArrow(link);
+                return <li><TextLink href={LINK} arrow={arrow}>{label}</TextLink></li>;
+              })}
+            </ul>
+          </div>
+        </div>
+      </article>
+    ))}
+    <p class="house-note t-m">{houses.note}</p>
+  </div>
+</section>
+
+<style>
+  .houses {
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-block: var(--sec-pad);
+  }
+
+  .section-intro { margin-bottom: clamp(80px, 8.33vw, 120px); }
+
+  .intro-copy {
+    display: grid;
+    gap: 32px;
+    justify-self: end;
+    width: min(100%, clamp(360px, 38.61vw, 556px));
+    padding-top: 32px;
+  }
+
+  .intro-copy :global(.link) { justify-self: start; }
+
+  .house-grid { row-gap: 40px; }
+
+  .forest { grid-row: span 2; }
+
+  .house-photo {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .forest .house-photo { aspect-ratio: 690 / 816; }
+  .terrace .house-photo { aspect-ratio: 690 / 588; }
+
+  .house-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .house-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    flex-wrap: wrap;
+    gap: clamp(12px, 1.39vw, 20px);
+    margin-top: 24px;
+  }
+
+  .terrace .house-meta { padding-right: clamp(0px, calc((100vw - 1100px) * 0.04), 14px); }
+
+  .details {
+    margin-top: 4px;
+    color: var(--gray-2);
+  }
+
+  .house-links {
+    display: grid;
+    gap: 4px;
+    margin-top: 20px;
+  }
+
+  .house-note {
+    align-self: end;
+    justify-self: end;
+    max-width: 478px;
+    color: var(--gray-2);
+  }
+
+  @media (width < 900px) {
+    .houses { padding-block-start: 116px; }
+
+    .section-intro {
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .intro-copy {
+      gap: 16px;
+      justify-self: start;
+      width: 100%;
+      padding-top: 0;
+    }
+
+    .forest { grid-row: auto; }
+
+    .house-meta {
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .terrace .house-meta { padding-right: 0; }
+    .house-links { margin-top: 16px; gap: 8px; }
+    .house-note { justify-self: start; }
+  }
+</style>

@@ -1,0 +1,95 @@
+---
+import Button from '../ui/Button.astro';
+import { header, LINK, nav } from '../../data/content';
+---
+
+<header class="header on-dark" id="header">
+  <a class="logo" href={LINK}>{header.logo}</a>
+  <div class="desktop-controls">
+    <nav aria-label={header.menu}>
+      <ul>
+        {nav.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+      </ul>
+    </nav>
+    <a href={LINK}>{header.lang}</a>
+    <Button variant="photo" href={LINK} class="header-cta">{header.cta}</Button>
+  </div>
+  <button
+    class="menu-toggle"
+    id="mobile-menu-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="mobile-menu"
+    aria-haspopup="dialog"
+  >
+    {header.menu}
+  </button>
+</header>
+
+<style>
+  .header {
+    position: absolute;
+    z-index: 1;
+    inset: 28px 0 auto;
+    width: min(100%, 1440px);
+    margin-inline: auto;
+    padding-inline: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .logo {
+    font-size: 15px;
+  }
+
+  .desktop-controls,
+  ul {
+    display: flex;
+    align-items: center;
+  }
+
+  .desktop-controls {
+    gap: clamp(20px, 2.22vw, 32px);
+    font-size: 13px;
+  }
+
+  ul { gap: 20px; }
+
+
+  .header a:not(:global(.btn)):hover,
+  .menu-toggle:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .header a:not(:global(.btn)):active,
+  .menu-toggle:active { opacity: 0.7; }
+
+  .header :global(.header-cta) {
+    padding: 13px 34px;
+    font-size: 16px;
+  }
+
+  .menu-toggle { display: none; }
+
+  @media (width < 900px) {
+    .header {
+      inset-block-start: 8px;
+      padding-inline: var(--pad);
+    }
+
+    .desktop-controls { display: none; }
+
+    .menu-toggle {
+      display: block;
+      padding: 0 0 0 12px;
+      border: 0;
+      min-height: 44px;
+      background: transparent;
+      font-size: 15px;
+      cursor: pointer;
+    }
+  }
+</style>

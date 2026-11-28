@@ -1,0 +1,28 @@
+---
+// Variants and states: see src/styles/global.css (.btn--*) and design/buttons-states.png
+import Icon from './Icon.astro';
+interface Props {
+  variant?: 'primary' | 'secondary' | 'inverse' | 'photo';
+  href?: string;            // renders <a>; omit + type for <button>
+  type?: 'button' | 'submit';
+  icon?: 'whatsapp' | 'telegram' | 'phone';  // leading icon
+  arrow?: '→' | '↓';        // trailing arrow
+  block?: boolean;          // full width
+  class?: string;
+}
+const { variant = 'primary', href, type = 'button', icon, arrow, block, class: cls } = Astro.props;
+const classes = ['btn', `btn--${variant}`, block && 'btn--block', cls];
+---
+{href !== undefined ? (
+  <a href={href} class:list={classes}>
+    {icon && <Icon name={icon} class="btn__icon" />}
+    <span><slot /></span>
+    {arrow && <Icon name={arrow === '↓' ? 'arrow-down' : 'arrow-right'} class="btn__arrow" />}
+  </a>
+) : (
+  <button type={type} class:list={classes}>
+    {icon && <Icon name={icon} class="btn__icon" />}
+    <span><slot /></span>
+    {arrow && <Icon name={arrow === '↓' ? 'arrow-down' : 'arrow-right'} class="btn__arrow" />}
+  </button>
+)}

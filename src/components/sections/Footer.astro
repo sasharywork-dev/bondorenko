@@ -1,0 +1,67 @@
+---
+import { contacts, footer, LINK, nav } from '../../data/content';
+---
+<footer id="footer" class="footer on-dark">
+  <div class="container inner">
+    <div class="grid-2 top">
+      <p class="tagline pre-line">{footer.tagline}</p>
+      <div class="columns">
+        <nav aria-label={footer.navLabel}>
+          <ul>
+            {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          </ul>
+        </nav>
+        <ul>
+          <li><a href={LINK}>{contacts.phone}</a></li>
+          <li><a href={LINK}>{contacts.email}</a></li>
+          <li>{contacts.address}</li>
+        </ul>
+        <ul>
+          {footer.messengers.map((label) => <li><a href={LINK}>{label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="wordmark-box" aria-hidden="true"><p class="wordmark">{footer.wordmark}</p></div>
+    <div class="legal">
+      <p>{footer.legal}</p>
+      <a href={LINK}>{footer.privacy}</a>
+      <p>{footer.langs}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--ink); color: var(--white); }
+  .inner { max-width: 1440px; margin-inline: auto; padding-block: 60px 20px; }
+  .tagline { font-size: var(--fs-l); }
+  .columns {
+    display: grid; grid-template-columns: 1fr 1fr auto; column-gap: 20px;
+    font-size: var(--fs-m);
+  }
+  ul { display: grid; align-content: start; gap: 8px; }
+  a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  a:active { opacity: 0.7; }
+  .columns a { white-space: nowrap; }
+
+  .wordmark-box { container-type: inline-size; margin-top: clamp(48px, 5.28vw, 76px); }
+  .wordmark { font-size: 19.2857cqw; line-height: 1; letter-spacing: var(--tracking); white-space: nowrap; }
+  .legal {
+    display: flex; justify-content: space-between; gap: 20px; margin-top: 40px;
+    font-size: var(--fs-m); color: var(--line);
+  }
+  .legal a:hover { color: var(--white); }
+
+  @media (max-width: 899px) {
+    .inner { padding-block: 60px 24px; }
+    .tagline { font-size: 24px; }
+    .columns {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 34px 16px;
+      margin-top: 48px; font-size: clamp(14px, 4.6vw, 18px);
+    }
+    .columns nav { grid-row: 1 / 3; }
+    ul { gap: 10px; }
+    .wordmark-box { margin-top: 48px; }
+    .wordmark { font-size: 19cqw; }
+    .legal { flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 48px; font-size: 14px; }
+  }
+</style>
