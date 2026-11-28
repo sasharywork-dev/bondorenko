@@ -1,21 +1,22 @@
 ---
+// Figma: desktop 1:2347; mobile 27:174
 import { about } from '../../data/content';
 ---
 
-<section class="about container" id="about" aria-labelledby="about-title">
-  <div class="about-content">
+<section class="band about" id="about" aria-labelledby="about-title">
+  <div class="frame"><div class="about-content">
     <h2 class="eyebrow" id="about-title">{about.eyebrow}</h2>
     <p class="statement">{about.strong}<span>{about.muted}</span></p>
     <p class="eyebrow">{about.facts}</p>
-  </div>
+  </div></div>
 </section>
 
 <style>
   .about {
     display: grid;
     place-items: center;
-    min-height: clamp(540px, 55.76vw, 803px);
-    padding-block: 48px;
+    min-height: 50.1875rem;
+    padding-block: 3rem;
     text-align: center;
   }
 
@@ -23,27 +24,27 @@ import { about } from '../../data/content';
     display: grid;
     grid-template-rows: 1fr auto 1fr;
     align-items: center;
-    gap: 32px;
-    max-width: min(100%, 1180px, 84vw);
+    gap: 2rem;
+    max-width: 73.75rem;
+    margin-inline: auto;
   }
 
   .statement {
-    font-size: clamp(36px, 3.82vw, 55px);
+    font-size: max(calc(20px * var(--floor, 1)), 3.4375rem);
     line-height: 1.02;
     text-wrap: wrap;
   }
 
   .statement span { color: var(--line); }
 
-  @media (width < 900px) {
+  @media (max-width: 479.98px) {
     .about { min-height: 100svh; }
 
-    .about-content { max-width: min(100%, 308px, 79vw); }
-    @media (width >= 600px) { .about-content { max-width: min(100%, 79vw); } }
+    .about-content { max-width: 19.25rem; }
     .statement { text-wrap: balance; }
 
     .statement {
-      font-size: clamp(31px, 9.74vw, 38px);
+      font-size: max(calc(20px * var(--floor, 1)), 2.375rem);
       line-height: 1;
     }
   }

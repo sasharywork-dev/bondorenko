@@ -1,9 +1,10 @@
 ---
+// Header (rendered inside Hero). Figma: desktop 1:2325 (Hero), mobile 27:163 (Hero).
 import Button from '../ui/Button.astro';
 import { header, LINK, nav } from '../../data/content';
 ---
 
-<header class="header on-dark" id="header">
+<header class="header frame on-dark" id="header">
   <a class="logo" href={LINK}>{header.logo}</a>
   <div class="desktop-controls">
     <nav aria-label={header.menu}>
@@ -30,18 +31,16 @@ import { header, LINK, nav } from '../../data/content';
   .header {
     position: absolute;
     z-index: 1;
-    inset: 28px 0 auto;
-    width: min(100%, 1440px);
-    margin-inline: auto;
-    padding-inline: 32px;
+    inset: 1.75rem 0 auto;
+    padding-inline: 2rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
+    gap: max(8px, 1.25rem);
   }
 
   .logo {
-    font-size: 15px;
+    font-size: max(calc(12px * var(--floor, 1)), 0.9375rem);
   }
 
   .desktop-controls,
@@ -51,32 +50,33 @@ import { header, LINK, nav } from '../../data/content';
   }
 
   .desktop-controls {
-    gap: clamp(20px, 2.22vw, 32px);
-    font-size: 13px;
+    gap: clamp(7px, calc(7px + (100vw - 480px) * 0.1), 2rem);
+    font-size: max(calc(12px * var(--floor, 1)), 0.8125rem);
   }
 
-  ul { gap: 20px; }
+  ul { gap: max(7px, 1.25rem); }
 
 
   .header a:not(:global(.btn)):hover,
   .menu-toggle:hover {
     text-decoration: underline;
-    text-underline-offset: 4px;
+    text-underline-offset: 0.25rem;
   }
 
   .header a:not(:global(.btn)):active,
   .menu-toggle:active { opacity: 0.7; }
 
   .header :global(.header-cta) {
-    padding: 13px 34px;
-    font-size: 16px;
+    /* inline padding tightens near 480, where the floored nav needs the room */
+    padding: 0.8125rem clamp(6px, calc(6px + (100vw - 480px) * 0.1), 2.125rem);
+    font-size: max(calc(12px * var(--floor, 1)), 1rem);
   }
 
   .menu-toggle { display: none; }
 
-  @media (width < 900px) {
+  @media (max-width: 479.98px) {
     .header {
-      inset-block-start: 8px;
+      inset-block-start: 0.5rem;
       padding-inline: var(--pad);
     }
 
@@ -84,11 +84,11 @@ import { header, LINK, nav } from '../../data/content';
 
     .menu-toggle {
       display: block;
-      padding: 0 0 0 12px;
+      padding: 0 0 0 0.75rem;
       border: 0;
-      min-height: 44px;
+      min-height: max(44px, 2.75rem);
       background: transparent;
-      font-size: 15px;
+      font-size: max(calc(12px * var(--floor, 1)), 0.9375rem);
       cursor: pointer;
     }
   }

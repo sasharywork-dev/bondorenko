@@ -141,6 +141,7 @@ button, input, textarea { font: inherit; letter-spacing: inherit; color: inherit
 
 /* ===== Text links: no underline at rest, underline on hover ===== */
 .link { display: inline; font-size: var(--fs-m); line-height: 1.2; }
+.link__tail { white-space: nowrap; }
 .link__arrow { display: inline-block; width: 0.75em; height: 0.75em; vertical-align: -0.08em; }
 .link:hover .link__label { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.125rem; }
 .link:active { color: var(--gray); }

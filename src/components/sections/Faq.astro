@@ -1,52 +1,55 @@
 ---
+// FAQ. Figma: desktop 12:160; mobile 30:201 (file Zlo0BTXsSS3UMq96JK6vhX).
 import TextLink from '../ui/TextLink.astro';
 import { splitArrow } from '../../lib/text';
 import { faq } from '../../data/content';
 const cta = splitArrow(faq.cta);
 ---
-<section id="faq" class="container grid-2 faq">
-  <div>
-    <p class="eyebrow">{faq.eyebrow}</p>
-    <h2 class="t-display pre-line">{faq.h2}</h2>
-  </div>
-  <div class="list">
-    {faq.items.map((item, i) => (
-      <details open={i === 0}>
-        <summary class="t-l">
-          <span>{item.q}</span>
-          <span class="sign" aria-hidden="true" />
-        </summary>
-        <p class="answer t-m muted">{item.a}</p>
-      </details>
-    ))}
-    <div class="cta"><TextLink arrow={cta.arrow}>{cta.label}</TextLink></div>
+<section id="faq" class="band">
+  <div class="frame grid-2 inner">
+    <div>
+      <p class="eyebrow">{faq.eyebrow}</p>
+      <h2 class="t-display pre-line">{faq.h2}</h2>
+    </div>
+    <div class="list">
+      {faq.items.map((item, i) => (
+        <details open={i === 0}>
+          <summary class="t-l">
+            <span>{item.q}</span>
+            <span class="sign" aria-hidden="true" />
+          </summary>
+          <p class="answer t-m muted">{item.a}</p>
+        </details>
+      ))}
+      <div class="cta"><TextLink arrow={cta.arrow}>{cta.label}</TextLink></div>
+    </div>
   </div>
 </section>
 
 <style>
-  .faq { max-width: 1440px; margin-inline: auto; padding-block: calc(var(--sec-pad) - 52px) var(--sec-pad); }
-  .eyebrow { margin-bottom: 24px; }
-  .list { padding-top: 52px; }
+  .inner { padding-block: calc(var(--sec-pad) - 3.25rem) var(--sec-pad); }
+  .eyebrow { margin-bottom: 1.5rem; }
+  .list { padding-top: 3.25rem; }
   details { border-top: 1px solid var(--line); }
   summary {
-    display: flex; justify-content: space-between; gap: 20px;
-    padding: 20px 0 24px; list-style: none; cursor: pointer;
+    display: flex; justify-content: space-between; gap: 1.25rem;
+    padding: 1.25rem 0 1.5rem; list-style: none; cursor: pointer;
   }
   summary::-webkit-details-marker { display: none; }
-  details[open] summary { padding-bottom: 16px; }
+  details[open] summary { padding-bottom: 1rem; }
   .sign { flex: none; }
   .sign::before { content: '+'; }
   details[open] .sign::before { content: '–'; }
-  .answer { max-width: 580px; padding-bottom: 24px; }
-  .cta { margin-top: 40px; }
+  .answer { max-width: 36.25rem; padding-bottom: 1.5rem; }
+  .cta { margin-top: 2.5rem; }
 
-  @media (max-width: 899px) {
-    .faq { padding-block: var(--sec-pad); }
-    .eyebrow { margin-bottom: 16px; }
-    .list { padding-top: 40px; }
-    summary { padding: 18px 0; }
-    details[open] summary { padding-bottom: 12px; }
+  @media (max-width: 479.98px) {
+    .inner { padding-block: var(--sec-pad); }
+    .eyebrow { margin-bottom: 1rem; }
+    .list { padding-top: 2.5rem; }
+    summary { padding: 1.125rem 0; }
+    details[open] summary { padding-bottom: 0.75rem; }
     details:last-of-type { border-bottom: 1px solid var(--line); }
-    .answer { max-width: none; padding-bottom: 18px; }
+    .answer { max-width: none; padding-bottom: 1.125rem; }
   }
 </style>

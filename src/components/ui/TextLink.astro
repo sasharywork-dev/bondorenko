@@ -1,10 +1,17 @@
 ---
 // Text link. Pass the label WITHOUT the trailing arrow; set arrow to show "→".
 // Content strings in content.ts end with " →": use splitArrow() from ../../lib/text.
+// With an arrow, the last word and the arrow are kept on one line (no orphaned "→").
 interface Props { href?: string; arrow?: boolean; class?: string }
 const { href = '#', arrow = false, class: cls } = Astro.props;
 import Icon from './Icon.astro';
+const label = (await Astro.slots.render('default')).trim();
+const cut = label.lastIndexOf(' ');
+const head = arrow && cut > 0 ? label.slice(0, cut + 1) : '';
+const last = arrow && cut > 0 ? label.slice(cut + 1) : label;
 ---
 <a href={href} class:list={['link', cls]}>
-  <span class="link__label"><slot /></span>{arrow && <>{' '}<Icon name="arrow-right" class="link__arrow" /></>}
+  {head && <span class="link__label" set:html={head} />}{arrow ? (
+    <span class="link__tail"><span class="link__label" set:html={last} />&nbsp;<Icon name="arrow-right" class="link__arrow" /></span>
+  ) : <span class="link__label" set:html={last} />}
 </a>

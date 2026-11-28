@@ -1,4 +1,5 @@
 ---
+// Hero. Figma: desktop 1:2325, mobile 27:163.
 import { getImage } from 'astro:assets';
 import village from '../../assets/img/village.jpg';
 import villageMobile from '../../assets/img/hero-mobile.jpg';
@@ -11,24 +12,26 @@ const desktop = await getImage({ src: village, widths: [1280, 1600, 1920, 2560],
 const mobile = await getImage({ src: villageMobile, widths: [500, 750, 1000], format: 'webp' });
 ---
 
-<section class="hero on-dark" id="hero" aria-labelledby="hero-title">
-  <picture>
-    <source media="(max-width: 899px)" srcset={mobile.srcSet.attribute} sizes="100vw" />
-    <img
-      class="photo"
-      src={desktop.src}
-      srcset={desktop.srcSet.attribute}
-      sizes="100vw"
-      width={village.width}
-      height={village.height}
-      alt=""
-      loading="eager"
-      fetchpriority="high"
-      decoding="async"
-    />
-  </picture>
+<section class="band hero on-dark" id="hero" aria-labelledby="hero-title">
+  <div class="band-bg backdrop">
+    <picture>
+      <source media="(max-width: 479.98px)" srcset={mobile.srcSet.attribute} sizes="100vw" />
+      <img
+        class="photo"
+        src={desktop.src}
+        srcset={desktop.srcSet.attribute}
+        sizes="100vw"
+        width={village.width}
+        height={village.height}
+        alt=""
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+  </div>
   <Header />
-  <div class="hero-content">
+  <div class="frame hero-content">
     <h1 class="t-display pre-line" id="hero-title">{hero.h1}</h1>
     <div class="hero-actions">
       <p>{hero.lead}</p>
@@ -39,45 +42,37 @@ const mobile = await getImage({ src: villageMobile, widths: [500, 750, 1000], fo
 
 <style>
   .hero {
-    position: relative;
-    isolation: isolate;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: end;
-    min-height: clamp(700px, 100vh, 900px);
+    min-height: clamp(43.75rem, 100vh, 56.25rem);
     background: var(--ink);
     color: var(--white);
   }
 
-  .photo,
-  .hero::before,
-  .hero::after {
-    position: absolute;
-    z-index: -1;
-    inset-inline: 0;
-  }
-
+  .backdrop picture,
   .photo {
-    z-index: -3;
-    inset-block: 0;
+    display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
   }
 
-  .hero::before,
-  .hero::after {
+  .photo { object-fit: cover; }
+
+  .backdrop::before,
+  .backdrop::after {
     content: '';
-    inset-block: 50% 0;
+    position: absolute;
+    inset: 50% 0 0;
     pointer-events: none;
   }
 
-  .hero::before {
-    z-index: -2;
-    backdrop-filter: blur(24px);
+  .backdrop::before {
+    backdrop-filter: blur(1.5rem);
     mask-image: linear-gradient(to bottom, transparent 30%, black 65%);
   }
 
-  .hero::after {
+  .backdrop::after {
     background: linear-gradient(to bottom, transparent 55%, rgb(0 0 0 / 35%));
   }
 
@@ -85,61 +80,58 @@ const mobile = await getImage({ src: villageMobile, widths: [500, 750, 1000], fo
     display: grid;
     grid-template-columns: minmax(0, 60.25fr) minmax(0, 39.75fr);
     align-items: end;
-    margin-inline: auto;
-    padding: 100px 32px 40px;
-    width: min(100%, 1440px);
+    padding: 6.25rem 2rem 2.5rem;
   }
 
   h1 {
     line-height: 0.92;
   }
 
+  /* px minimums = the same measure at the 12px text floor, so narrow desktop keeps the line breaks. */
   .hero-actions {
     display: grid;
-    gap: 16px;
-    max-width: 316px;
-    font-size: 16px;
+    gap: 1rem;
+    max-width: max(19.75rem, 237px);
+    font-size: max(calc(12px * var(--floor, 1)), 1rem);
     line-height: 1.2;
   }
 
-  .hero-actions p { max-width: 300px; }
+  .hero-actions p { max-width: max(18.75rem, 225px); }
 
   .hero-actions :global(.hero-cta) {
     justify-content: space-between;
-    padding: 15px 17px;
-    font-size: 16px;
+    padding: 0.9375rem 1.0625rem;
+    font-size: max(calc(12px * var(--floor, 1)), 1rem);
   }
 
-  @media (width < 900px) {
-    .hero { min-height: clamp(640px, 100svh, 780px); }
+  @media (max-width: 479.98px) {
+    .hero { min-height: min(100svh, 48.75rem); }
 
-    .hero::before {
-      backdrop-filter: blur(16px);
+    .backdrop::before {
+      backdrop-filter: blur(1rem);
       mask-image: linear-gradient(to bottom, transparent 54%, black 84%);
     }
 
-    .hero::after {
+    .backdrop::after {
       background: linear-gradient(to bottom, transparent 45%, rgb(0 0 0 / 62%));
     }
 
     .hero-content {
       grid-template-columns: minmax(0, 1fr);
-      gap: 20px;
-      padding: 80px var(--pad) 24px;
+      gap: 1.25rem;
+      padding: 5rem var(--pad) 1.5rem;
     }
 
-    h1 {
-      font-size: clamp(41px, 12.31vw, 48px);
-      line-height: 1;
-    }
+    h1 { line-height: 1; }
 
     .hero-actions {
-      gap: 20px;
+      gap: 1.25rem;
       max-width: none;
       line-height: 1.3;
     }
 
+    .hero-actions p { max-width: none; }
 
-    .hero-actions :global(.hero-cta) { padding-block: 17px; }
+    .hero-actions :global(.hero-cta) { padding-block: 1.0625rem; }
   }
 </style>

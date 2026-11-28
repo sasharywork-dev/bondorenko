@@ -21,6 +21,15 @@ Astro 7, static, one page, English only. Plain CSS (scoped `<style>` per compone
 - **Text floors.** Real copy must not shrink below readable size: body/links/buttons ≥ 12px, captions ≥ 10px, headings ≥ 20px. The type tokens in global.css already do this with `max(calc(Npx * var(--floor, 1)), Xrem)`; use them. For one-off sizes write the same pattern. Illustrations (map image, step sketches, big decorative numbers, the footer wordmark) scale freely — no floor.
 - If floored text no longer fits at narrow desktop widths (480–900), fix locally (allow wrapping, let a box grow in height, reduce a gap). Never let text overlap or overflow its block. **1440 and 390 must stay pixel-identical to the screenshots.**
 
+## Foundation API (global.css)
+- `.band`: full width, `overflow: hidden`, `isolation: isolate`. Put the bg colour here.
+- `.band-bg`: absolute cover layer, `z-index: -1` (above band colour, below content). Its `<img>` needs `width:100%; height:100%; object-fit:cover`.
+- `.frame`: 90rem wide (max 1920px), centred, already has `padding-inline: var(--pad)`; full width on mobile. Don't add `.container` inside it. Full-bleed divider lines go outside `.frame` (or as a `.band` pseudo-element).
+- `.grid-2` → one column below 480. `.mock` turns floors off.
+- Tokens (desktop rem / mobile rem / floor): display 6.25/3/32px · h3 3/1.75/20px · h4 2.5/1.75/20px · l 2/1.125/16px · m 1.4375/1/12px · s 1.125/0.875/11px · sec-pad 8.75/5 · pad 1.25/1 · gap 1.25/0.75.
+- Unclassed text inherits the root size (5.33px at 480) with no floor — every piece of real copy needs a type class/token or a one-off `max(calc(Npx * var(--floor, 1)), Xrem)`.
+- Buttons are `nowrap` with floored text — check 480–900 for overflow.
+
 ## Copy
 - **No hanging prepositions.** A line must never end on a/an/the/to/of/in/on/at/by/for/from/with/as/and/or/but — put a non-breaking space after them. All strings in `content.ts` go through `nbsp()` from `src/lib/nbsp.ts`. New strings too.
 

@@ -1,4 +1,5 @@
 ---
+// Figma: desktop 1:2314; mobile 27:176
 import { Image } from 'astro:assets';
 import { LINK, services } from '../../data/content';
 import { splitArrow } from '../../lib/text';
@@ -13,8 +14,8 @@ const images = { 'step-1': step1, 'step-2': step2, 'step-3': step3, 'step-4': st
 const cta = splitArrow(services.cta);
 ---
 
-<section id="services" aria-labelledby="services-title">
-  <div class="services container">
+<section class="band" id="services" aria-labelledby="services-title">
+  <div class="services frame">
     <header class="section-intro grid-2">
       <div class="heading">
         <p class="eyebrow">{services.eyebrow}</p>
@@ -35,7 +36,7 @@ const cta = splitArrow(services.cta);
             alt=""
             class="sketch"
             widths={[360, 563, 720, 1126]}
-            sizes="(max-width: 595px) calc(100vw - 32px), (max-width: 899px) 563px, (max-width: 1440px) 39.1vw, 563px"
+            sizes="(max-width: 479.98px) calc(100vw - 8.205vw), (max-width: 1920px) 39.1vw, 751px"
             loading="lazy"
           />
           <span class="step-number" aria-hidden="true">{step.n}</span>
@@ -51,34 +52,32 @@ const cta = splitArrow(services.cta);
 
 <style>
   .services {
-    max-width: 1440px;
-    margin-inline: auto;
     padding-block: var(--sec-pad);
   }
 
   #services { position: relative; }
   #services::after { content: ''; position: absolute; left: var(--pad); right: var(--pad); bottom: 0; border-bottom: 1px solid var(--line); }
 
-  .section-intro { margin-bottom: clamp(140px, 20.17vw, 291px); }
+  .section-intro { margin-bottom: 18.1875rem; }
 
   .heading {
     display: grid;
-    gap: 24px;
+    gap: 1.5rem;
   }
 
   .intro-description {
     justify-self: end;
-    width: min(100%, clamp(360px, 38.61vw, 556px));
-    padding-top: 32px;
+    width: min(100%, 34.75rem);
+    padding-top: 2rem;
   }
 
   .step {
     grid-template-areas:
       'title copy'
       'number image';
-    row-gap: clamp(40px, 4.44vw, 64px);
+    row-gap: 4rem;
     border-top: 1px solid var(--line);
-    padding-block: 20px clamp(36px, 3.96vw, 57px);
+    padding-block: 1.25rem 3.5625rem;
   }
 
   .step-title { grid-area: title; }
@@ -86,20 +85,18 @@ const cta = splitArrow(services.cta);
   .step-copy {
     grid-area: copy;
     display: grid;
-    gap: 16px;
+    gap: 1rem;
     align-content: start;
-    max-width: clamp(360px, 36.11vw, 520px);
+    max-width: 32.5rem;
   }
 
   .duration { color: var(--gray-2); }
 
-  @media (width >= 900px) {
-    .step-copy .t-l { line-height: 1.19; }
-  }
+  .step-copy .t-l { line-height: 1.19; }
 
   .sketch {
     grid-area: image;
-    width: min(100%, 39.1vw, 563px);
+    width: min(100%, 35.1875rem);
     height: auto;
     aspect-ratio: 563 / 324;
     object-fit: cover;
@@ -109,7 +106,7 @@ const cta = splitArrow(services.cta);
     grid-area: number;
     align-self: center;
     color: var(--number);
-    font-size: clamp(144px, 15vw, 216px);
+    font-size: 13.5rem;
     line-height: 1;
   }
 
@@ -117,30 +114,31 @@ const cta = splitArrow(services.cta);
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 20px;
-    padding-top: clamp(40px, 4.44vw, 64px);
+    gap: 1.25rem;
+    padding-top: 4rem;
   }
 
-  @media (width < 900px) {
+  @media (max-width: 479.98px) {
     #services::after { display: none; }
 
-    .section-intro { gap: 16px; margin-bottom: 65px; }
-    .heading { gap: 16px; }
+    .section-intro { gap: 1rem; margin-bottom: 4.0625rem; }
+    .heading { gap: 1rem; }
     .intro-description { justify-self: start; width: 100%; padding-top: 0; }
 
     .step {
       grid-template-areas: 'title' 'copy' 'image' 'number';
       grid-template-rows: auto auto 1fr auto;
-      row-gap: 16px;
+      row-gap: 1rem;
       min-height: 100svh;
-      padding-block: 20px 48px;
+      padding-block: 1.25rem 3rem;
     }
 
-    .step-copy { gap: 8px; max-width: none; }
+    .step-copy { gap: 0.5rem; max-width: none; }
+    .step-copy .t-l { line-height: inherit; }
 
     .sketch {
       align-self: center;
-      width: min(100%, 563px);
+      width: min(100%, 35.1875rem);
       justify-self: center;
       aspect-ratio: auto;
       object-fit: contain;
@@ -148,16 +146,16 @@ const cta = splitArrow(services.cta);
 
     .step-number {
       align-self: end;
-      font-size: 240px;
+      font-size: 15rem;
       line-height: 0.8;
     }
 
     .estimate {
       flex-direction: column;
-      gap: 12px;
-      padding-top: 60px;
+      gap: 0.75rem;
+      padding-top: 3.75rem;
     }
 
-    .estimate p { font-size: 20px; }
+    .estimate p { font-size: max(calc(12px * var(--floor, 1)), 1.25rem); }
   }
 </style>

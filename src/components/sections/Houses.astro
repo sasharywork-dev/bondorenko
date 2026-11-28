@@ -1,4 +1,5 @@
 ---
+// Figma: desktop 1:2349; mobile 29:161
 import { Image } from 'astro:assets';
 import forest from '../../assets/img/house-forest.jpg';
 import terrace from '../../assets/img/house-terrace.jpg';
@@ -11,7 +12,8 @@ import TextLink from '../ui/TextLink.astro';
 const reports = splitArrow(houses.link);
 ---
 
-<section class="houses container" id="houses" aria-labelledby="houses-title">
+<section class="band" id="houses" aria-labelledby="houses-title">
+  <div class="houses frame">
   <header class="section-intro grid-2">
     <h2 class="t-display" id="houses-title">{houses.h2}</h2>
     <div class="intro-copy">
@@ -27,7 +29,7 @@ const reports = splitArrow(houses.link);
             src={photos[index]}
             alt={house.alt}
             widths={[360, 720, 1037]}
-            sizes="(max-width: 899px) calc(100vw - 32px), (max-width: 1440px) 48vw, 690px"
+            sizes="(max-width: 479.98px) calc(100vw - 8.205vw), (max-width: 1920px) 47.92vw, 920px"
             loading="lazy"
           />
         </div>
@@ -50,28 +52,27 @@ const reports = splitArrow(houses.link);
     ))}
     <p class="house-note t-m">{houses.note}</p>
   </div>
+  </div>
 </section>
 
 <style>
   .houses {
-    max-width: 1440px;
-    margin-inline: auto;
     padding-block: var(--sec-pad);
   }
 
-  .section-intro { margin-bottom: clamp(80px, 8.33vw, 120px); }
+  .section-intro { margin-bottom: 7.5rem; }
 
   .intro-copy {
     display: grid;
-    gap: 32px;
+    gap: 2rem;
     justify-self: end;
-    width: min(100%, clamp(360px, 38.61vw, 556px));
-    padding-top: 32px;
+    width: min(100%, 34.75rem);
+    padding-top: 2rem;
   }
 
   .intro-copy :global(.link) { justify-self: start; }
 
-  .house-grid { row-gap: 40px; }
+  .house-grid { row-gap: 2.5rem; }
 
   .forest { grid-row: span 2; }
 
@@ -94,40 +95,40 @@ const reports = splitArrow(houses.link);
     justify-content: space-between;
     align-items: start;
     flex-wrap: wrap;
-    gap: clamp(12px, 1.39vw, 20px);
-    margin-top: 24px;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
   }
 
-  .terrace .house-meta { padding-right: clamp(0px, calc((100vw - 1100px) * 0.04), 14px); }
+  .terrace .house-meta { padding-right: 0.875rem; }
 
   .details {
-    margin-top: 4px;
+    margin-top: 0.25rem;
     color: var(--gray-2);
   }
 
   .house-links {
     display: grid;
-    gap: 4px;
-    margin-top: 20px;
+    gap: 0.25rem;
+    margin-top: 1.25rem;
   }
 
   .house-note {
     align-self: end;
     justify-self: end;
-    max-width: 478px;
+    max-width: 29.875rem;
     color: var(--gray-2);
   }
 
-  @media (width < 900px) {
-    .houses { padding-block-start: 116px; }
+  @media (max-width: 479.98px) {
+    .houses { padding-block-start: 7.25rem; }
 
     .section-intro {
-      gap: 16px;
-      margin-bottom: 40px;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
     }
 
     .intro-copy {
-      gap: 16px;
+      gap: 1rem;
       justify-self: start;
       width: 100%;
       padding-top: 0;
@@ -137,12 +138,12 @@ const reports = splitArrow(houses.link);
 
     .house-meta {
       flex-direction: column;
-      gap: 16px;
-      margin-top: 16px;
+      gap: 1rem;
+      margin-top: 1rem;
     }
 
     .terrace .house-meta { padding-right: 0; }
-    .house-links { margin-top: 16px; gap: 8px; }
+    .house-links { margin-top: 1rem; gap: 0.5rem; }
     .house-note { justify-self: start; }
   }
 </style>

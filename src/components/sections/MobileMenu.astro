@@ -1,4 +1,5 @@
 ---
+// Mobile menu overlay (below 480px only). Figma: mobile 62:143 (no desktop frame).
 import Button from '../ui/Button.astro';
 import { contacts, contactsSection, header, LINK, nav } from '../../data/content';
 ---
@@ -28,7 +29,7 @@ import { contacts, contactsSection, header, LINK, nav } from '../../data/content
   const close = document.querySelector<HTMLButtonElement>('#mobile-menu-close');
 
   if (menu && toggle && close) {
-    const desktop = window.matchMedia('(width >= 900px)');
+    const mobile = window.matchMedia('(max-width: 479.98px)');
 
     toggle.addEventListener('click', () => {
       menu.showModal();
@@ -44,106 +45,108 @@ import { contacts, contactsSection, header, LINK, nav } from '../../data/content
       toggle.setAttribute('aria-expanded', 'false');
     });
 
-    desktop.addEventListener('change', () => {
-      if (desktop.matches && menu.open) menu.close();
+    mobile.addEventListener('change', () => {
+      if (!mobile.matches && menu.open) menu.close();
     });
   }
 </script>
 
 <style>
-  .mobile-menu {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    max-height: none;
-    padding: 0;
-    margin: 0;
-    border: 0;
-    background: var(--ink);
-    color: var(--white);
-  }
+  .mobile-menu { display: none; }
 
-  :global(html:has(#mobile-menu[open])) { overflow: hidden; }
+  @media (max-width: 479.98px) {
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      padding: 0;
+      margin: 0;
+      border: 0;
+      background: var(--ink);
+      color: var(--white);
+    }
 
-  .menu-content {
-    min-height: 100%;
-    display: flex;
-    flex-direction: column;
-    padding: 8px var(--pad) max(24px, env(safe-area-inset-bottom));
-  }
+    .mobile-menu[open] { display: block; }
 
-  .menu-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    font-size: 15px;
-  }
+    :global(html:has(#mobile-menu[open])) { overflow: hidden; }
 
-  .menu-header button {
-    padding: 0 0 0 12px;
-    min-height: 44px;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-  }
+    .menu-content {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 0.5rem var(--pad) max(1.5rem, env(safe-area-inset-bottom));
+    }
+
+    .menu-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: max(calc(12px * var(--floor, 1)), 0.9375rem);
+    }
+
+    .menu-header button {
+      padding: 0 0 0 0.75rem;
+      min-height: max(44px, 2.75rem);
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
 
 
-  nav { margin-block: 42px 32px; }
+    nav { margin-block: 2.625rem 2rem; }
 
-  nav a {
-    display: block;
-    padding-block: 12px 11px;
-    border-top: 1px solid rgb(255 255 255 / 15%);
-    font-size: 24px;
-    line-height: 29px;
-  }
+    nav a {
+      display: block;
+      padding-block: 0.75rem 0.6875rem;
+      border-top: 1px solid rgb(255 255 255 / 15%);
+      font-size: max(calc(12px * var(--floor, 1)), 1.5rem);
+      line-height: 1.2083;
+    }
 
-  nav li:last-child a { border-bottom: 1px solid rgb(255 255 255 / 15%); }
+    nav li:last-child a { border-bottom: 1px solid rgb(255 255 255 / 15%); }
 
-  .menu-header button:hover,
-  .menu-content a:not(:global(.btn)):hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
+    .menu-header button:hover,
+    .menu-content a:not(:global(.btn)):hover {
+      text-decoration: underline;
+      text-underline-offset: 0.25rem;
+    }
 
-  .menu-header button:active,
-  .menu-content a:not(:global(.btn)):active { opacity: 0.7; }
+    .menu-header button:active,
+    .menu-content a:not(:global(.btn)):active { opacity: 0.7; }
 
-  .menu-contacts {
-    margin-top: auto;
-    display: grid;
-    gap: 12px;
-    text-align: center;
-    font-size: 18px;
-  }
+    .menu-contacts {
+      margin-top: auto;
+      display: grid;
+      gap: 0.75rem;
+      text-align: center;
+      font-size: max(calc(12px * var(--floor, 1)), 1.125rem);
+    }
 
-  .menu-contacts :global(.btn) {
-    min-height: 58px;
-    padding-block: 16px;
-    font-size: inherit;
-  }
+    .menu-contacts :global(.btn) {
+      min-height: 3.625rem;
+      padding-block: 1rem;
+      font-size: inherit;
+    }
 
-  .menu-contacts :global(.btn__icon) { font-size: 20px; }
+    .menu-contacts :global(.btn__icon) { font-size: 1.25rem; }
 
-  .menu-contacts :global(.menu-telegram) {
-    min-height: 60px;
-    color: var(--white);
-    border-color: var(--white);
-  }
+    .menu-contacts :global(.menu-telegram) {
+      min-height: 3.75rem;
+      color: var(--white);
+      border-color: var(--white);
+    }
 
-  .menu-contacts :global(.menu-telegram:hover) {
-    color: var(--ink);
-    background: var(--white);
-  }
+    .menu-contacts :global(.menu-telegram:hover) {
+      color: var(--ink);
+      background: var(--white);
+    }
 
-  .menu-contacts :global(.menu-telegram:active) { background: var(--number); color: var(--ink); }
+    .menu-contacts :global(.menu-telegram:active) { background: var(--number); color: var(--ink); }
 
-  .phone { color: rgb(255 255 255 / 60%); }
-
-  @media (width >= 900px) {
-    .mobile-menu { display: none; }
+    .phone { color: rgb(255 255 255 / 60%); }
   }
 </style>

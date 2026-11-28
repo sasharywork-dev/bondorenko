@@ -36,10 +36,17 @@ try {
   // load lazy images, then wait for fonts
   await evalJs(`(async()=>{document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager');await document.fonts.ready;await Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));})()`);
   const { sw, cw, sh } = await evalJs(`({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,sh:document.documentElement.scrollHeight})`);
-  const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width: W, height: sh, scale: 1 } });
+  // Chrome can't capture taller than ~16k px in one go: split into OUT-1.png, OUT-2.png … if needed.
+  const TILE = 15000, parts = Math.ceil(sh / TILE);
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, Buffer.from(shot.data, 'base64'));
-  console.log(`${out}  ${W}x${sh}${sw > cw ? `  ⚠ HORIZONTAL SCROLL: scrollWidth ${sw} > ${cw}` : ''}`);
+  for (let i = 0; i < parts; i++) {
+    const y = i * TILE, h = Math.min(TILE, sh - y);
+    const file = parts > 1 ? out.replace(/(\.png)?$/, `-${i + 1}.png`) : out;
+    const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y, width: W, height: h, scale: 1 } });
+    writeFileSync(file, Buffer.from(shot.data, 'base64'));
+    console.log(`${file}  ${W}x${h}${parts > 1 ? ` (part ${i + 1}/${parts}, page ${sh})` : ''}`);
+  }
+  if (sw > cw) console.log(`⚠ HORIZONTAL SCROLL: scrollWidth ${sw} > ${cw}`);
   ws.close();
 } finally {
   const exited = new Promise((r) => chrome.once('exit', r));
