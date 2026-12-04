@@ -16,33 +16,39 @@ const cta = splitArrow(services.cta);
 
 <section class="band" id="services" aria-labelledby="services-title">
   <div class="services frame">
-    <header class="section-intro grid-2">
-      <div class="heading">
-        <p class="eyebrow">{services.eyebrow}</p>
-        <h2 class="t-display pre-line" id="services-title">{services.h2}</h2>
-      </div>
-      <p class="intro-description t-l">{services.description}</p>
-    </header>
-    <ol>
-      {services.steps.map((step) => (
-        <li class="step grid-2">
-          <h3 class="step-title t-h3">{step.title}</h3>
-          <div class="step-copy">
-            <p class="t-l">{step.text}</p>
-            <p class="duration t-m">{step.duration}</p>
+    <div class="step-stack">
+      <div class="intro-track">
+        <header class="section-intro grid-2">
+          <div class="heading">
+            <p class="eyebrow">{services.eyebrow}</p>
+            <h2 class="t-display pre-line" id="services-title">{services.h2}</h2>
           </div>
-          <Image
-            src={images[step.image as keyof typeof images]}
-            alt=""
-            class="sketch"
-            widths={[360, 563, 720, 1126]}
-            sizes="(max-width: 479.98px) calc(100vw - 8.205vw), (max-width: 1920px) 39.1vw, 751px"
-            loading="lazy"
-          />
-          <span class="step-number" aria-hidden="true">{step.n}</span>
-        </li>
-      ))}
-    </ol>
+          <p class="intro-description t-l">{services.description}</p>
+        </header>
+      </div>
+      <ol class="step-list">
+        {services.steps.map((step) => (
+          <li class="step">
+            <div class="step-content grid-2">
+              <h3 class="step-title t-h3">{step.title}</h3>
+              <div class="step-copy">
+                <p class="t-l">{step.text}</p>
+                <p class="duration t-m">{step.duration}</p>
+              </div>
+              <Image
+                src={images[step.image as keyof typeof images]}
+                alt=""
+                class="sketch"
+                widths={[360, 563, 720, 1126]}
+                sizes="(max-width: 479.98px) calc(100vw - 8.205vw), (max-width: 1920px) 39.1vw, 751px"
+                loading="lazy"
+              />
+              <span class="step-number" aria-hidden="true">{step.n}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
     <div class="estimate">
       <p class="t-l">{services.priceLine}</p>
       <TextLink href={LINK} arrow={cta.arrow}>{cta.label}</TextLink>
@@ -50,15 +56,122 @@ const cta = splitArrow(services.cta);
   </div>
 </section>
 
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.querySelector<HTMLElement>('#services')!;
+  const stack = section.querySelector<HTMLElement>('.step-stack')!;
+  const intro = section.querySelector<HTMLElement>('.section-intro')!;
+  const list = section.querySelector<HTMLOListElement>('.step-list')!;
+  const cards = [...list.children] as HTMLElement[];
+  const contents = cards.map((card) => card.firstElementChild as HTMLElement);
+  const motion = gsap.matchMedia();
+
+  motion.add('(prefers-reduced-motion: no-preference)', () => {
+    const desktop = window.matchMedia('(min-width: 480px)');
+    let cardHeight: number;
+    let stickyTop: number;
+
+    section.dataset.stacking = '';
+
+    function measure() {
+      const introHeight = intro.getBoundingClientRect().height;
+      const contentStyles = contents.map((content) => getComputedStyle(content));
+      const border = parseFloat(getComputedStyle(cards[0]).borderTopWidth);
+      // Measure the inner layout so GSAP transforms and the previous minimum height don't affect it.
+      cardHeight = Math.ceil(Math.max(...contentStyles.map((style) => parseFloat(style.height))) + border);
+      const cardBottomPadding = parseFloat(contentStyles[0].paddingBottom);
+      const pinIntro = desktop.matches && introHeight + cardHeight - cardBottomPadding <= window.innerHeight;
+
+      stack.toggleAttribute('data-pinned-intro', pinIntro);
+      stickyTop = pinIntro ? introHeight : 0;
+      stack.style.setProperty('--stack-top', `${stickyTop}px`);
+      stack.style.setProperty('--step-height', `${cardHeight}px`);
+    }
+
+    measure();
+    ScrollTrigger.addEventListener('refreshInit', measure);
+    const resize = new ResizeObserver(() => ScrollTrigger.refresh());
+    [intro, ...contents].forEach((element) => resize.observe(element));
+
+    contents.slice(0, -1).forEach((content, index) => {
+      // The list stays in flow, so these positions are stable even when cards are sticky.
+      const nextPosition = () => cardHeight * (index + 1);
+      gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: {
+          trigger: list,
+          start: () => `top+=${nextPosition()} ${Math.min(window.innerHeight, stickyTop + cardHeight)}`,
+          end: () => `top+=${nextPosition()} ${stickyTop}`,
+          scrub: true,
+        },
+      })
+        .to(content, { scale: 0.98, duration: 1 }, 0)
+        .to(content, { opacity: 0, duration: 0.3 }, 0.7);
+    });
+
+    return () => {
+      resize.disconnect();
+      ScrollTrigger.removeEventListener('refreshInit', measure);
+      delete section.dataset.stacking;
+      stack.removeAttribute('data-pinned-intro');
+      stack.style.removeProperty('--stack-top');
+      stack.style.removeProperty('--step-height');
+    };
+  });
+
+  import.meta.hot?.dispose(() => motion.revert());
+</script>
+
 <style>
   .services {
     padding-block: var(--sec-pad);
   }
 
   #services { position: relative; }
-  #services::after { content: ''; position: absolute; left: var(--pad); right: var(--pad); bottom: 0; border-bottom: 1px solid var(--line); }
+  #services::after { content: ''; position: absolute; inset: auto 0 0; border-bottom: 1px solid var(--line); }
 
-  .section-intro { margin-bottom: 18.1875rem; }
+  .step-stack {
+    position: relative;
+    --intro-gap: 18.1875rem;
+  }
+
+  .intro-track { margin-bottom: var(--intro-gap); }
+
+  #services[data-stacking] { overflow: clip; }
+  #services[data-stacking] .section-intro { padding-block: var(--pad); }
+
+  .step-stack[data-pinned-intro] {
+    padding-top: calc(var(--stack-top) + var(--intro-gap));
+  }
+
+  [data-pinned-intro] .intro-track {
+    position: absolute;
+    /* The header releases as the final card reaches the shared sticky top. */
+    inset: 0 0 var(--step-height);
+    margin: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  [data-pinned-intro] .section-intro {
+    position: sticky;
+    top: 0;
+    background: var(--white);
+    pointer-events: auto;
+  }
+
+  #services[data-stacking] .step {
+    position: sticky;
+    top: var(--stack-top);
+    min-height: var(--step-height);
+    background: var(--white);
+  }
+
+  #services[data-stacking] .step-content { transform-origin: center top; }
 
   .heading {
     display: grid;
@@ -71,12 +184,13 @@ const cta = splitArrow(services.cta);
     padding-top: 2rem;
   }
 
-  .step {
+  .step { border-top: 1px solid var(--line); }
+
+  .step-content {
     grid-template-areas:
       'title copy'
       'number image';
     row-gap: 4rem;
-    border-top: 1px solid var(--line);
     padding-block: 1.25rem 3.5625rem;
   }
 
@@ -106,7 +220,7 @@ const cta = splitArrow(services.cta);
     grid-area: number;
     align-self: center;
     color: var(--number);
-    font-size: 13.5rem;
+    font-size: 12.125rem;
     line-height: 1;
   }
 
@@ -121,15 +235,17 @@ const cta = splitArrow(services.cta);
   @media (max-width: 479.98px) {
     #services::after { display: none; }
 
-    .section-intro { gap: 1rem; margin-bottom: 4.0625rem; }
+    .step-stack { --intro-gap: 4.0625rem; }
+    .section-intro { gap: 1rem; }
+    #services[data-stacking] .section-intro { padding-block: 0; }
     .heading { gap: 1rem; }
     .intro-description { justify-self: start; width: 100%; padding-top: 0; }
 
-    .step {
+    .step-content {
       grid-template-areas: 'title' 'copy' 'image' 'number';
       grid-template-rows: auto auto 1fr auto;
       row-gap: 1rem;
-      min-height: 100svh;
+      min-height: calc(100svh - 1px);
       padding-block: 1.25rem 3rem;
     }
 
@@ -146,7 +262,7 @@ const cta = splitArrow(services.cta);
 
     .step-number {
       align-self: end;
-      font-size: 15rem;
+      font-size: 12.5rem;
       line-height: 0.8;
     }
 
@@ -156,6 +272,6 @@ const cta = splitArrow(services.cta);
       padding-top: 3.75rem;
     }
 
-    .estimate p { font-size: max(calc(12px * var(--floor, 1)), 1.25rem); }
+    .estimate p { font-size: var(--fs-l); }
   }
 </style>

@@ -1,11 +1,12 @@
 /* ===== Scaling model =====
    All sizes are rem (Figma px / 16); only 1-2px hairlines/outlines stay px.
    Root font-size follows the viewport:
-     >= 480px : 100vw / 90 (1rem = 16px at 1440), clamped to 480..1920.
+     >= 480px : 100vw / 112.5 (80% of design scale, 1rem = 12.8px at 1440), clamped to 480..1920.
      <  480px : 100vw / 24.375 (1rem = 16px at 390).
    One breakpoint: max-width 479.98px = mobile layout.
    Type tokens have a px floor, switched off inside .mock (--floor: 0).
-   Layout: .band (full-bleed) > .band-bg (optional) + .frame (1440 design px column).
+   Layout: .band (full-bleed) > .band-bg (optional) + .frame (full width up to 1920px,
+   centred with --pad on each side).
 */
 @import '@fontsource/host-grotesk/400.css';
 
@@ -34,12 +35,12 @@
   --gap: 1.25rem;
 
   /* Type scale: max(floor, Figma px / 16). */
-  --fs-display: max(calc(32px * var(--floor)), 6.25rem); /* H1 / H2, lh 1.0 */
-  --fs-h3: max(calc(20px * var(--floor)), 3rem); /* card / step titles, lh 1.0 */
-  --fs-h4: max(calc(20px * var(--floor)), 2.5rem); /* contacts card titles */
-  --fs-l: max(calc(16px * var(--floor)), 2rem); /* descriptions, lh 1.2 */
-  --fs-m: max(calc(12px * var(--floor)), 1.4375rem); /* body, rows, links, buttons, lh 1.2 */
-  --fs-s: max(calc(11px * var(--floor)), 1.125rem); /* consent */
+  --fs-display: max(calc(20px * var(--floor, 1)), 5.625rem); /* H1 / H2, lh 1.0 */
+  --fs-h3: max(calc(20px * var(--floor, 1)), 2.5rem); /* card / step titles, lh 1.0 */
+  --fs-h4: max(calc(20px * var(--floor, 1)), 2.1875rem); /* contacts card titles */
+  --fs-l: max(calc(12px * var(--floor, 1)), 1.5625rem); /* descriptions, lh 1.2 */
+  --fs-m: max(calc(12px * var(--floor, 1)), 1.015625rem); /* body, rows, links, buttons, lh 1.2 */
+  --fs-s: max(calc(10px * var(--floor, 1)), 0.859375rem); /* consent */
   --sec-pad: 8.75rem; /* section top/bottom padding */
 }
 
@@ -47,12 +48,12 @@
   :root, .mock {
     --pad: 1rem;
     --gap: 0.75rem;
-    --fs-display: max(calc(32px * var(--floor)), 3rem);
-    --fs-h3: max(calc(20px * var(--floor)), 1.75rem);
-    --fs-h4: max(calc(20px * var(--floor)), 1.75rem);
-    --fs-l: max(calc(16px * var(--floor)), 1.125rem);
-    --fs-m: max(calc(12px * var(--floor)), 1rem);
-    --fs-s: max(calc(11px * var(--floor)), 0.875rem);
+    --fs-display: max(calc(20px * var(--floor, 1)), 2.5rem);
+    --fs-h3: max(calc(20px * var(--floor, 1)), 1.5rem);
+    --fs-h4: max(calc(20px * var(--floor, 1)), 1.375rem);
+    --fs-l: max(calc(12px * var(--floor, 1)), 1rem);
+    --fs-m: max(calc(12px * var(--floor, 1)), 0.875rem);
+    --fs-s: max(calc(10px * var(--floor, 1)), 0.75rem);
     --sec-pad: 5rem;
   }
 }
@@ -61,7 +62,7 @@
 *,
 *::before,
 *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; font-size: clamp(5.333px, calc(100vw / 90), 21.333px); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; font-size: clamp(4.2664px, calc(100vw / 112.5), 17.0664px); }
 @media (max-width: 479.98px) { html { font-size: calc(100vw / 24.375); } }
 body {
   margin: 0;
@@ -88,10 +89,9 @@ button, input, textarea { font: inherit; letter-spacing: inherit; color: inherit
 
 /* ===== Layout helpers ===== */
 .container { padding-inline: var(--pad); }
-.frame { position: relative; width: 90rem; max-width: 100%; margin-inline: auto; padding-inline: var(--pad); }
+.frame { position: relative; width: 100%; max-width: 1920px; margin-inline: auto; padding-inline: var(--pad); }
 .band { position: relative; width: 100%; overflow: hidden; isolation: isolate; }
 .band-bg { position: absolute; inset: 0; z-index: -1; } /* above .band's background, below its content */
-@media (max-width: 479.98px) { .frame { width: 100%; } }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
 @media (max-width: 479.98px) { .grid-2 { grid-template-columns: 1fr; } }
 .pre-line { white-space: pre-line; } /* renders \n from content.ts as line breaks */
@@ -118,7 +118,7 @@ button, input, textarea { font: inherit; letter-spacing: inherit; color: inherit
 */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
-  padding: calc(1.5rem - 1px) calc(2rem - 1px); border: 1px solid transparent; border-radius: 0; /* 24/32 incl. 1px border */
+  padding: max(12px, calc(1.5rem - 1px)) calc(2rem - 1px); border: 1px solid transparent; border-radius: 0; /* 24/32 incl. 1px border */
   font-size: var(--fs-m); line-height: 1.2; cursor: pointer; white-space: nowrap;
   background: none;
 }
@@ -136,7 +136,7 @@ button, input, textarea { font: inherit; letter-spacing: inherit; color: inherit
 .btn--photo:is(:hover, :active) { background: var(--ink); color: var(--white); border-color: var(--ink); }
 .btn:active > * { opacity: 0.7; }
 @media (max-width: 479.98px) {
-  .btn { padding: calc(1.125rem - 1px) calc(1.5rem - 1px); }
+  .btn { padding: max(12px, calc(1.125rem - 1px)) calc(1.5rem - 1px); }
 }
 
 /* ===== Text links: no underline at rest, underline on hover ===== */

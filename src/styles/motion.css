@@ -1,0 +1,21 @@
+@media (prefers-reduced-motion: no-preference) {
+  .motion [data-reveal],
+  .motion [data-reveal-stagger] > *,
+  .motion [data-hero-intro] :is([data-hero-heading], [data-hero-actions] > *, #header) {
+    opacity: 0;
+  }
+
+  /* Paint the hero at the same offset and scale GSAP uses at scroll zero. */
+  [data-hero-intro] [data-parallax] {
+    --parallax-strength: 0.3;
+  }
+
+  [data-hero-intro] [data-parallax] img {
+    --travel: calc(var(--parallax-strength) * 40);
+    transform: translateY(calc(var(--travel) * -1%)) scale(calc(1 + var(--travel) * 0.02 + 0.001));
+  }
+}
+
+[data-parallax] {
+  overflow: hidden;
+}

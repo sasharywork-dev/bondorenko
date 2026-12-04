@@ -40,7 +40,7 @@ import { header, LINK, nav } from '../../data/content';
   }
 
   .logo {
-    font-size: max(calc(12px * var(--floor, 1)), 0.9375rem);
+    font-size: var(--fs-m);
   }
 
   .desktop-controls,
@@ -50,11 +50,12 @@ import { header, LINK, nav } from '../../data/content';
   }
 
   .desktop-controls {
+    min-width: 0;
     gap: clamp(7px, calc(7px + (100vw - 480px) * 0.1), 2rem);
-    font-size: max(calc(12px * var(--floor, 1)), 0.8125rem);
+    font-size: max(calc(12px * var(--floor, 1)), 0.9375rem);
   }
 
-  ul { gap: max(7px, 1.25rem); }
+  ul { flex-wrap: wrap; gap: 0.25rem max(7px, 1.25rem); }
 
 
   .header a:not(:global(.btn)):hover,
@@ -68,8 +69,8 @@ import { header, LINK, nav } from '../../data/content';
 
   .header :global(.header-cta) {
     /* inline padding tightens near 480, where the floored nav needs the room */
-    padding: 0.8125rem clamp(6px, calc(6px + (100vw - 480px) * 0.1), 2.125rem);
-    font-size: max(calc(12px * var(--floor, 1)), 1rem);
+    padding: max(12px, 0.8125rem) clamp(6px, calc(6px + (100vw - 480px) * 0.1), 2.125rem);
+    font-size: var(--fs-m);
   }
 
   .menu-toggle { display: none; }
@@ -88,7 +89,7 @@ import { header, LINK, nav } from '../../data/content';
       border: 0;
       min-height: max(44px, 2.75rem);
       background: transparent;
-      font-size: max(calc(12px * var(--floor, 1)), 0.9375rem);
+      font-size: var(--fs-m);
       cursor: pointer;
     }
   }

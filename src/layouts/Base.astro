@@ -1,11 +1,23 @@
 ---
 import '../styles/global.css';
+import '../styles/motion.css';
 import { meta } from '../data/content';
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        const root = document.documentElement;
+        root.classList.add('motion');
+        // Restore content if the motion module never loads.
+        setTimeout(() => root.classList.remove('motion'), 2000);
+      }
+    </script>
+    <script>
+      import '../lib/motion';
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />

@@ -10,7 +10,7 @@ const desktop = await getImage({ src: village, widths: [1280, 1920, 2560], forma
 const mobile = await getImage({ src: villageMobile, widths: [400, 800], format: 'webp' });
 ---
 <section id="investors" class="band investors">
-  <div class="band-bg">
+  <div class="band-bg" data-parallax>
     <picture>
       <source media="(max-width: 479.98px)" srcset={mobile.srcSet.attribute} sizes="100vw" />
       <img src={desktop.src} srcset={desktop.srcSet.attribute} sizes="100vw"
@@ -19,13 +19,13 @@ const mobile = await getImage({ src: villageMobile, widths: [400, 800], format: 
   </div>
   <div class="frame grid-2 inner">
     <div class="intro">
-      <div>
+      <div data-reveal>
         <p class="eyebrow">{investors.eyebrow}</p>
         <h2 class="t-display pre-line">{investors.h2}</h2>
       </div>
-      <p class="caption">{investors.caption}</p>
+      <p class="caption" data-reveal>{investors.caption}</p>
     </div>
-    <div class="panel">
+    <div class="panel" data-reveal-stagger>
       <div>
         <p class="yield">{investors.yield}</p>
         <p class="yield-label">{investors.yieldLabel}</p>
@@ -46,23 +46,28 @@ const mobile = await getImage({ src: villageMobile, widths: [400, 800], format: 
   .band-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.35), transparent 45%); }
   .band-bg picture, .band-bg img { width: 100%; height: 100%; }
   .band-bg img { object-fit: cover; object-position: 50% 50%; }
-  .inner { display: grid; min-height: 63.25rem; padding-block: 3.75rem 1.25rem; }
-  .intro { display: flex; flex-direction: column; justify-content: space-between; }
+  .inner { display: grid; min-height: 100vh; min-height: 100svh; padding-block: 3.75rem 1.25rem; }
+  .intro { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
   .intro .eyebrow { color: rgb(255 255 255 / 0.8); margin-bottom: 1.5rem; }
-  .caption { font-size: var(--fs-m); color: var(--white); text-shadow: 0 1px 3px rgb(0 0 0 / 0.6); }
+  .caption { font-size: var(--fs-s); color: var(--white); text-shadow: 0 1px 3px rgb(0 0 0 / 0.6); }
   .panel { align-self: end; display: flex; flex-direction: column; gap: 2rem; padding: 2rem; background: var(--white); color: var(--ink); }
-  .yield { font-size: max(calc(32px * var(--floor, 1)), 8.75rem); line-height: 0.9; margin-bottom: 0.75rem; white-space: nowrap; }
+  .yield { font-size: 7.875rem; line-height: 0.9; margin-bottom: 0.75rem; white-space: nowrap; }
   .yield-label { font-size: var(--fs-l); }
   .row { display: grid; grid-template-columns: 1fr 1.25fr; column-gap: 1.25rem; padding: 1rem 0 1.25rem; border-top: 1px solid var(--line); }
-  .footnote { font-size: var(--fs-m); }
+  .footnote { font-size: var(--fs-s); }
 
   @media (max-width: 479.98px) {
-    .inner { grid-template-columns: 1fr; min-height: 0; padding-block: 3.75rem 1rem; }
-    .caption { margin-top: 15.4375rem; font-size: max(calc(10px * var(--floor, 1)), 0.875rem); }
-    .panel { margin-top: 1.5rem; padding: 1.25rem; gap: 1.25rem; }
-    .yield { font-size: max(calc(32px * var(--floor, 1)), 4.5rem); margin-bottom: 1.25rem; }
-    .yield-label { font-size: max(calc(16px * var(--floor, 1)), 1.25rem); }
+    .inner {
+      --panel-spacing: 1.25rem;
+      --panel-spacing: clamp(0.75rem, calc(6svh - 1.9rem), 1.25rem);
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr auto;
+      row-gap: var(--panel-spacing);
+      padding-block: 2.5rem 1rem;
+      padding-block-start: clamp(1.25rem, calc(10svh - 3rem), 2.5rem);
+    }
+    .panel { padding: var(--panel-spacing) 1.25rem; gap: var(--panel-spacing); }
+    .yield { font-size: 3.75rem; margin-bottom: 1.25rem; }
     .row { grid-template-columns: 7.5rem 1fr; column-gap: 0.75rem; padding: 0.875rem 0; }
-    .footnote { font-size: max(calc(10px * var(--floor, 1)), 0.875rem); }
   }
 </style>

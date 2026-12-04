@@ -5,8 +5,8 @@ import { contacts, footer, LINK, nav } from '../../data/content';
 <footer id="footer" class="band footer on-dark">
   <div class="frame inner">
     <div class="grid-2 top">
-      <p class="tagline pre-line">{footer.tagline}</p>
-      <div class="columns">
+      <p class="tagline pre-line" data-reveal>{footer.tagline}</p>
+      <div class="columns" data-reveal-stagger>
         <nav aria-label={footer.navLabel}>
           <ul>
             {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
@@ -22,8 +22,8 @@ import { contacts, footer, LINK, nav } from '../../data/content';
         </ul>
       </div>
     </div>
-    <div class="wordmark-box" aria-hidden="true"><p class="wordmark">{footer.wordmark}</p></div>
-    <div class="legal">
+    <div class="wordmark-box" data-reveal aria-hidden="true"><p class="wordmark">{footer.wordmark}</p></div>
+    <div class="legal" data-reveal-stagger>
       <p>{footer.legal}</p>
       <a href={LINK}>{footer.privacy}</a>
       <p>{footer.langs}</p>
@@ -44,29 +44,28 @@ import { contacts, footer, LINK, nav } from '../../data/content';
   a:active { opacity: 0.7; }
   .columns a { white-space: nowrap; }
 
-  .wordmark-box { margin-top: 4.75rem; }
-  /* Decorative: 16.875rem = 270px at 1440, i.e. 18.75% of the 90rem frame. No floor. */
-  .wordmark { font-size: 16.875rem; line-height: 1; letter-spacing: var(--tracking); white-space: nowrap; }
+  .wordmark-box { margin-top: 4.75rem; text-align: center; }
+  .wordmark { font-size: 15.1875rem; line-height: 1; letter-spacing: var(--tracking); white-space: nowrap; }
   .legal {
     display: flex; justify-content: space-between; gap: 1.25rem; margin-top: 2.5rem;
-    font-size: var(--fs-m); color: var(--line);
+    font-size: var(--fs-s); color: var(--line);
   }
   .legal a:hover { color: var(--white); }
 
   @media (max-width: 479.98px) {
     .inner { padding-block: 3.75rem 1.5rem; }
-    .tagline { font-size: max(calc(16px * var(--floor, 1)), 1.5rem); }
+    .tagline { font-size: max(calc(12px * var(--floor, 1)), 1.125rem); }
     .columns {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 2.125rem 1rem;
-      margin-top: 3rem; font-size: max(calc(12px * var(--floor, 1)), 1.125rem);
+      margin-top: 3rem; font-size: var(--fs-m);
     }
     .columns nav { grid-row: 1 / 3; }
     ul { gap: 0.625rem; }
-    .wordmark-box { margin-top: 3rem; }
-    .wordmark { font-size: 4.25rem; }
+    .wordmark-box { margin-top: 3rem; text-align: start; }
+    .wordmark { font-size: 3.5625rem; }
     .legal {
       flex-direction: column; align-items: flex-start; gap: 0.5rem; margin-top: 3rem;
-      font-size: max(calc(12px * var(--floor, 1)), 0.875rem);
+      font-size: var(--fs-s);
     }
   }
 </style>

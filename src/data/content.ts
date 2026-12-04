@@ -48,7 +48,6 @@ export const about = {
   strong:
     'We build country houses in Chakvi, on the Black Sea coast of Georgia, to live in or to rent out. One company and one contract cover the plot, design, permits',
   muted: ' and construction. You get a finished house registered in your name.',
-  facts: '8+ years · 24 houses built',
 };
 
 export const services = {

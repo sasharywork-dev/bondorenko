@@ -12,8 +12,8 @@ const desktop = await getImage({ src: village, widths: [1280, 1600, 1920, 2560],
 const mobile = await getImage({ src: villageMobile, widths: [500, 750, 1000], format: 'webp' });
 ---
 
-<section class="band hero on-dark" id="hero" aria-labelledby="hero-title">
-  <div class="band-bg backdrop">
+<section class="band hero on-dark" id="hero" aria-labelledby="hero-title" data-hero-intro>
+  <div class="band-bg backdrop" data-parallax>
     <picture>
       <source media="(max-width: 479.98px)" srcset={mobile.srcSet.attribute} sizes="100vw" />
       <img
@@ -32,8 +32,8 @@ const mobile = await getImage({ src: villageMobile, widths: [500, 750, 1000], fo
   </div>
   <Header />
   <div class="frame hero-content">
-    <h1 class="t-display pre-line" id="hero-title">{hero.h1}</h1>
-    <div class="hero-actions">
+    <h1 class="t-display pre-line" id="hero-title" data-hero-heading>{hero.h1}</h1>
+    <div class="hero-actions" data-hero-actions>
       <p>{hero.lead}</p>
       <Button variant="photo" href={LINK} arrow="↓" block class="hero-cta">{hero.cta}</Button>
     </div>
@@ -45,7 +45,10 @@ const mobile = await getImage({ src: villageMobile, widths: [500, 750, 1000], fo
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-content: end;
-    min-height: clamp(43.75rem, 100vh, 56.25rem);
+    align-content: safe end;
+    height: 100vh;
+    height: 100svh;
+    min-height: min-content;
     background: var(--ink);
     color: var(--white);
   }
@@ -64,6 +67,7 @@ const mobile = await getImage({ src: villageMobile, widths: [500, 750, 1000], fo
     content: '';
     position: absolute;
     inset: 50% 0 0;
+    z-index: 1;
     pointer-events: none;
   }
 
@@ -92,7 +96,7 @@ const mobile = await getImage({ src: villageMobile, widths: [500, 750, 1000], fo
     display: grid;
     gap: 1rem;
     max-width: max(19.75rem, 237px);
-    font-size: max(calc(12px * var(--floor, 1)), 1rem);
+    font-size: var(--fs-m);
     line-height: 1.2;
   }
 
@@ -100,13 +104,11 @@ const mobile = await getImage({ src: villageMobile, widths: [500, 750, 1000], fo
 
   .hero-actions :global(.hero-cta) {
     justify-content: space-between;
-    padding: 0.9375rem 1.0625rem;
-    font-size: max(calc(12px * var(--floor, 1)), 1rem);
+    padding: max(12px, 0.9375rem) 1.0625rem;
+    font-size: var(--fs-m);
   }
 
   @media (max-width: 479.98px) {
-    .hero { min-height: min(100svh, 48.75rem); }
-
     .backdrop::before {
       backdrop-filter: blur(1rem);
       mask-image: linear-gradient(to bottom, transparent 54%, black 84%);

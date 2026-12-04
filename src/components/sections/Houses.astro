@@ -15,21 +15,21 @@ const reports = splitArrow(houses.link);
 <section class="band" id="houses" aria-labelledby="houses-title">
   <div class="houses frame">
   <header class="section-intro grid-2">
-    <h2 class="t-display" id="houses-title">{houses.h2}</h2>
-    <div class="intro-copy">
+    <h2 class="t-display" id="houses-title" data-reveal>{houses.h2}</h2>
+    <div class="intro-copy" data-reveal-stagger>
       <p class="t-l">{houses.description}</p>
       <TextLink href={LINK} arrow={reports.arrow}>{reports.label}</TextLink>
     </div>
   </header>
-  <div class="house-grid grid-2">
+  <div class="house-grid grid-2" data-reveal-stagger>
     {houses.items.map((house, index) => (
       <article class:list={['house', index === 0 ? 'forest' : 'terrace']}>
-        <div class="house-photo">
+        <div class="house-photo" data-parallax>
           <Image
             src={photos[index]}
             alt={house.alt}
             widths={[360, 720, 1037]}
-            sizes="(max-width: 479.98px) calc(100vw - 8.205vw), (max-width: 1920px) 47.92vw, 920px"
+            sizes="(max-width: 479.98px) calc(100vw - 8.205vw), (max-width: 1920px) 48.33vw, 928px"
             loading="lazy"
           />
         </div>

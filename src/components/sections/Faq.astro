@@ -7,18 +7,20 @@ const cta = splitArrow(faq.cta);
 ---
 <section id="faq" class="band">
   <div class="frame grid-2 inner">
-    <div>
+    <div data-reveal>
       <p class="eyebrow">{faq.eyebrow}</p>
       <h2 class="t-display pre-line">{faq.h2}</h2>
     </div>
-    <div class="list">
+    <div class="list" data-reveal-stagger>
       {faq.items.map((item, i) => (
         <details open={i === 0}>
           <summary class="t-l">
             <span>{item.q}</span>
             <span class="sign" aria-hidden="true" />
           </summary>
-          <p class="answer t-m muted">{item.a}</p>
+          <div class="answer-wrap">
+            <p class="answer t-m muted">{item.a}</p>
+          </div>
         </details>
       ))}
       <div class="cta"><TextLink arrow={cta.arrow}>{cta.label}</TextLink></div>
@@ -26,20 +28,107 @@ const cta = splitArrow(faq.cta);
   </div>
 </section>
 
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const details of document.querySelectorAll<HTMLDetailsElement>('#faq details')) {
+    const summary = details.querySelector('summary');
+    const wrapper = details.querySelector<HTMLElement>('.answer-wrap');
+    const answer = details.querySelector<HTMLElement>('.answer');
+    const sign = summary?.querySelector<HTMLElement>('.sign');
+    if (!summary || !wrapper || !answer || !sign) continue;
+
+    let animation: gsap.core.Timeline | undefined;
+
+    details.addEventListener('toggle', () => {
+      if (!animation) ScrollTrigger.refresh(true);
+    });
+
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) animation?.progress(1);
+    });
+
+    summary.addEventListener('click', (event) => {
+      if (reducedMotion.matches) return;
+      event.preventDefault();
+
+      const opening = !details.open || details.hasAttribute('data-closing');
+      const height = details.open ? wrapper.getBoundingClientRect().height : 0;
+      const opacity = details.open ? getComputedStyle(answer).opacity : 0.65;
+      const padding = getComputedStyle(summary).getPropertyValue('--summary-extra');
+
+      const signScale = getComputedStyle(sign).getPropertyValue('--sign-scale');
+
+      animation?.kill();
+      sign.style.setProperty('--sign-scale', signScale);
+      details.open = true;
+      details.toggleAttribute('data-closing', !opening);
+      summary.style.setProperty('--summary-extra', padding);
+      gsap.set(wrapper, { height, overflow: 'clip', autoRound: false });
+      gsap.set(answer, { opacity });
+
+      animation = gsap.timeline({
+        defaults: { duration: 0.45, ease: 'power2.inOut' },
+        onComplete: () => {
+          details.open = opening;
+          details.removeAttribute('data-closing');
+          summary.style.removeProperty('--summary-extra');
+          wrapper.style.removeProperty('height');
+          wrapper.style.removeProperty('overflow');
+          answer.style.removeProperty('opacity');
+          sign.style.removeProperty('--sign-scale');
+          animation = undefined;
+          // Closing refreshes through the native toggle event after the answer is hidden.
+          if (opening) ScrollTrigger.refresh(true);
+        },
+      })
+        .to(wrapper, { height: opening ? answer.getBoundingClientRect().height : 0, autoRound: false }, 0)
+        .to(summary, { '--summary-extra': opening ? '0rem' : '0.5rem' }, 0)
+        .to(answer, { opacity: opening ? 1 : 0.65 }, 0)
+        .to(sign, { '--sign-scale': opening ? 0 : 1 }, 0);
+    });
+  }
+</script>
+
 <style>
   .inner { padding-block: calc(var(--sec-pad) - 3.25rem) var(--sec-pad); }
   .eyebrow { margin-bottom: 1.5rem; }
   .list { padding-top: 3.25rem; }
   details { border-top: 1px solid var(--line); }
   summary {
+    --summary-extra: 0.5rem;
+    --summary-padding: 1rem;
     display: flex; justify-content: space-between; gap: 1.25rem;
-    padding: 1.25rem 0 1.5rem; list-style: none; cursor: pointer;
+    padding: 1.25rem 0 calc(var(--summary-padding) + var(--summary-extra));
+    list-style: none; cursor: pointer;
   }
   summary::-webkit-details-marker { display: none; }
-  details[open] summary { padding-bottom: 1rem; }
-  .sign { flex: none; }
-  .sign::before { content: '+'; }
-  details[open] .sign::before { content: '–'; }
+  details[open] summary { --summary-extra: 0rem; }
+  .sign {
+    --sign-scale: 1;
+    position: relative;
+    flex: none;
+    width: 0.6613em;
+  }
+  details[open] .sign { --sign-scale: 0; }
+  .sign::before, .sign::after {
+    content: '';
+    position: absolute;
+    top: 0.6em;
+    right: 0.265em;
+    background: currentColor;
+    translate: 50% -50%;
+  }
+  .sign::before { width: 0.454em; height: 0.078em; }
+  .sign::after {
+    width: 0.08em;
+    height: 0.468em;
+    transform: scaleY(var(--sign-scale));
+  }
   .answer { max-width: 36.25rem; padding-bottom: 1.5rem; }
   .cta { margin-top: 2.5rem; }
 
@@ -47,8 +136,7 @@ const cta = splitArrow(faq.cta);
     .inner { padding-block: var(--sec-pad); }
     .eyebrow { margin-bottom: 1rem; }
     .list { padding-top: 2.5rem; }
-    summary { padding: 1.125rem 0; }
-    details[open] summary { padding-bottom: 0.75rem; }
+    summary { --summary-padding: 0.75rem; padding-top: 1.125rem; }
     details:last-of-type { border-bottom: 1px solid var(--line); }
     .answer { max-width: none; padding-bottom: 1.125rem; }
   }

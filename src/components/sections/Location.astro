@@ -5,14 +5,14 @@ import map from '../../assets/img/map.png';
 import { location } from '../../data/content';
 ---
 <section id="location" class="band location">
-  <div class="frame grid-2 layout">
+  <div class="frame grid-2 layout" data-reveal-stagger>
     <div class="intro">
       <p class="eyebrow">{location.eyebrow}</p>
       <h2 class="t-display pre-line">{location.h2}</h2>
       <p class="text t-l">{location.text}</p>
     </div>
     <Image class="map" src={map} alt={location.mapAlt} widths={[480, 690, 1035, 1380]}
-      sizes="(max-width: 479.98px) 100vw, 50vw" loading="lazy" />
+      sizes="(max-width: 479.98px) 100vw, (max-width: 1920px) 48.33vw, 928px" loading="lazy" />
     <dl class="distances t-m">
       {location.distances.map((row) => <div class="row"><dt>{row.label}</dt><dd class="muted">{row.value}</dd></div>)}
     </dl>
