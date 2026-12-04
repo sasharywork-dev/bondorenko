@@ -1,0 +1,75 @@
+---
+// Latest posts on the home page (Grok-style). Figma aV4nEYlHjHS9xbkdOvJIlI: desktop 184:160, mobile 184:194.
+import Button from '../ui/Button.astro';
+import PostCover from '../blog/PostCover.astro';
+import { getContent } from '../../data/content';
+import { getLocale, localePath } from '../../lib/locale';
+import { formatDate, getPosts, postPath, readingMinutes } from '../../lib/blog';
+import { nbsp } from '../../lib/nbsp';
+
+const locale = getLocale(Astro.currentLocale);
+const { blog } = getContent(locale);
+const posts = (await getPosts(locale)).slice(0, 3);
+const all = localePath(locale, 'blog/');
+---
+{posts.length > 0 && (
+  <section id="blog" class="band">
+    <div class="frame inner">
+      <header class="head" data-reveal>
+        <div>
+          <p class="eyebrow">{blog.teaserEyebrow}</p>
+          <h2 class="t-display pre-line">{blog.teaserH2}</h2>
+        </div>
+        <Button variant="secondary" href={all} arrow="→" class="all all--top">{blog.back}</Button>
+      </header>
+      <ul class="posts" data-reveal-stagger>
+        {posts.map((post) => (
+          <li>
+            <a class="card" href={postPath(post)}>
+              <PostCover
+                post={post}
+                class="c-cover"
+                widths={[360, 720, 940]}
+                sizes="(max-width: 479.98px) 91.8vw, (max-width: 1920px) 31.67vw, 600px"
+              />
+              <p class="meta t-s">
+                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, locale)}</time>
+                <span>· {readingMinutes(post)} {blog.minutes}</span>
+                {post.data.draft && <span class="draft">{blog.draft}</span>}
+              </p>
+              <h3 class="t-h4 title">{nbsp(post.data.title, locale)}</h3>
+              <p class="t-m muted desc">{nbsp(post.data.description, locale)}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <Button variant="secondary" href={all} arrow="→" class="all all--bottom">{blog.back}</Button>
+    </div>
+  </section>
+)}
+
+<style>
+  .inner { padding-block: var(--space-section); }
+  .head { display: flex; justify-content: space-between; align-items: end; gap: var(--gap); margin-bottom: var(--space-head); }
+  .eyebrow { margin-bottom: var(--space-eyebrow); }
+  .posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .card { display: block; }
+  .card :global(.c-cover) { aspect-ratio: 1; }
+  .meta { display: flex; flex-wrap: wrap; gap: 0 0.25em; margin-top: 1.25rem; color: var(--gray-2); }
+  .draft { flex-basis: 100%; margin-top: 0.25rem; color: var(--ink); }
+  .title { margin-top: 0.75rem; overflow-wrap: break-word; }
+  .desc { margin-top: 0.75rem; max-width: 34rem; }
+  .card:hover .title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.1em; }
+  .card:active { opacity: 0.7; }
+  .all { flex: none; }
+  .inner > :global(.all--bottom) { display: none; }
+
+  @media (max-width: 479.98px) {
+    .head { display: block; }
+    .head :global(.all--top) { display: none; }
+    .posts { grid-template-columns: 1fr; row-gap: 2.5rem; }
+    .meta { margin-top: 1rem; }
+    .title { margin-top: 0.625rem; }
+    .inner > :global(.all--bottom) { display: inline-flex; margin-top: var(--space-block); }
+  }
+</style>

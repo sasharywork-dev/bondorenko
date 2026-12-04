@@ -248,6 +248,8 @@ const blog = {
   metaDescription:
     'Notes for foreign buyers: owning property in Georgia, residence permits, building on your own plot and renting the house out.',
   h1: 'Blog',
+  teaserEyebrow: 'From the blog',
+  teaserH2: 'Notes for\nbuyers',
   lead: 'Practical notes for foreign buyers: ownership, permits, construction and rental. From the team that builds houses in Chakvi.',
   read: 'Read article',
   back: 'All articles',
