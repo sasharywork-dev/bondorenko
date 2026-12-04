@@ -3,7 +3,7 @@ title: Может ли иностранец купить дом в Грузии?
 description: Да, на тех же условиях, что и гражданин Грузии. Что можно купить, как регистрируют сделку и как купить дом, не прилетая.
 date: 2026-11-10
 cover: ../../../assets/img/house-terrace.jpg
-coverAlt: Terrace House — визуализация проекта
+coverAlt: "Terrace House — визуализация проекта"
 draft: true
 ---
 

@@ -3,7 +3,7 @@ title: "Chakvi: climate, seasons and everyday life"
 description: Where Chakvi is, what the weather is really like through the year, when the sea is warm enough to swim and what you can reach nearby.
 date: 2026-12-03
 cover: ../../../assets/img/chakvi-coast.jpg
-coverAlt: The Black Sea coast near Chakvi with green hills and tea terraces
+coverAlt: "The Black Sea coast near Chakvi with green hills and tea terraces"
 draft: true
 ---
 

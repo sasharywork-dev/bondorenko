@@ -3,7 +3,7 @@ title: Can a foreigner buy a house in Georgia?
 description: Yes, and on the same terms as a Georgian citizen. What you can own, how the deal is registered and how to buy without flying in.
 date: 2026-11-10
 cover: ../../../assets/img/house-terrace.jpg
-coverAlt: Terrace House, project visualisation
+coverAlt: "Terrace House, project visualisation"
 draft: true
 ---
 

@@ -3,7 +3,7 @@ title: Building a house on your own plot in Georgia
 description: What it costs, how long it takes and what happens at each stage, from checking the land to registering the finished house.
 date: 2026-11-24
 cover: ../../../assets/img/house-forest.jpg
-coverAlt: Forest House, a two-storey house on a terraced plot
+coverAlt: "Forest House, a two-storey house on a terraced plot"
 draft: true
 ---
 

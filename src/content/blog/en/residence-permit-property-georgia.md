@@ -3,7 +3,7 @@ title: Does buying property in Georgia give a residence permit?
 description: Owning property above a set value can qualify you for a residence permit. How it works and what to prepare.
 date: 2026-11-17
 cover: ../../../assets/img/step-5.png
-coverAlt: Sketch of a finished house with a terrace
+coverAlt: "Sketch of a finished house with a terrace"
 draft: true
 ---
 

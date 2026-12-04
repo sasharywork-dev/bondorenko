@@ -3,7 +3,7 @@ title: What it costs to own a house in Georgia
 description: Property and land tax, utilities, upkeep and insurance for a house in Adjara, and what changes once you start renting it out.
 date: 2026-11-28
 cover: ../../../assets/img/house-interior.jpg
-coverAlt: Living room of a country house opening onto a terrace and garden
+coverAlt: "Living room of a country house opening onto a terrace and garden"
 draft: true
 ---
 
