@@ -35,7 +35,7 @@ const { contacts, footer, nav } = getContent(Astro.currentLocale);
 
 <style>
   .footer { background: var(--ink); color: var(--white); }
-  .inner { padding-block: var(--space-section) 1.25rem; }
+  .inner { padding-block: var(--space-section) 1.25rem; padding-inline: 1.25rem; } /* Figma 169:238 keeps 16px at 1440 */
   .tagline { font-size: var(--fs-l); }
   .columns {
     display: grid; grid-template-columns: 1fr 1fr auto; column-gap: 1.25rem;
@@ -55,7 +55,7 @@ const { contacts, footer, nav } = getContent(Astro.currentLocale);
   .legal a:hover { color: var(--white); }
 
   @media (max-width: 479.98px) {
-    .inner { padding-block-end: 1.5rem; }
+    .inner { padding-block-end: 1.5rem; padding-inline: var(--pad); }
     .tagline { font-size: max(calc(12px * var(--floor, 1)), 1.125rem); }
     .columns {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 2.125rem 1rem;

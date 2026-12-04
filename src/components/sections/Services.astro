@@ -171,6 +171,7 @@ const cta = splitArrow(services.cta);
   }
 
   [data-stacking] .estimate {
+    padding-right: calc(var(--stack-gutter) + var(--space-head));
     position: relative;
     z-index: 1;
     padding-bottom: var(--space-section);
@@ -183,10 +184,13 @@ const cta = splitArrow(services.cta);
     gap: var(--space-eyebrow);
   }
 
+  /* Right column sits --space-head in from the frame edge (Figma 166:162, 166:168). */
+  .section-intro, .step-content { padding-right: var(--space-head); }
+
   .intro-description {
     justify-self: end;
-    width: min(100%, 34.75rem);
-    padding-top: 2rem;
+    align-self: end;
+    width: min(100%, 32.5rem);
   }
 
   .step {
@@ -209,7 +213,8 @@ const cta = splitArrow(services.cta);
     display: grid;
     gap: 1rem;
     align-content: start;
-    max-width: 32.5rem;
+    justify-self: end;
+    width: min(100%, 32.5rem);
   }
 
   .duration { color: var(--gray-2); }
@@ -218,6 +223,7 @@ const cta = splitArrow(services.cta);
 
   .sketch {
     grid-area: image;
+    justify-self: end;
     width: min(100%, 35.1875rem);
     height: auto;
     aspect-ratio: 563 / 324;
@@ -238,13 +244,16 @@ const cta = splitArrow(services.cta);
     align-items: baseline;
     gap: 1.25rem;
     padding-top: var(--space-block);
+    padding-right: var(--space-head);
   }
 
   @media (max-width: 479.98px) {
     #services::after { display: none; }
 
+    .section-intro, .step-content, .estimate { padding-right: 0; }
+    [data-stacking] .estimate { padding-right: var(--stack-gutter); }
     .section-intro { gap: 1rem; }
-    .intro-description { justify-self: start; width: 100%; padding-top: 0; }
+    .intro-description { justify-self: start; width: 100%; }
 
     .step-content {
       grid-template-areas: 'title' 'copy' 'image' 'number';
@@ -254,7 +263,7 @@ const cta = splitArrow(services.cta);
       padding-block: 1.25rem 3rem;
     }
 
-    .step-copy { gap: 0.5rem; max-width: none; }
+    .step-copy { gap: 0.5rem; width: 100%; }
     .step-copy .t-l { line-height: inherit; }
 
     .sketch {

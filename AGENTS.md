@@ -26,7 +26,7 @@ Astro 7, static, one landing page in English and Russian. Plain CSS (scoped `<st
 - `.band-bg`: absolute cover layer, `z-index: -1` (above band colour, below content). Its `<img>` needs `width:100%; height:100%; object-fit:cover`.
 - `.frame`: `width: 100%; max-width: 1920px; margin-inline: auto; padding-inline: var(--pad)`. Don't add `.container` inside it. Full-bleed divider lines go outside `.frame` (or as a `.band` pseudo-element).
 - `.grid-2`: two equal columns separated by `--gap`, switching to one column below 480. `.mock` turns floors off.
-- Tokens (desktop rem / mobile rem / floor): display 6.25/3/32px · h3 3/1.75/20px · h4 2.5/1.75/20px · l 2/1.125/16px · m 1.4375/1/12px · s 1.125/0.875/11px · pad 1.25/1 · gap 1.25/0.75.
+- Tokens (desktop rem / mobile rem / floor): display 6.25/3/32px · h3 3/1.75/20px · h4 2.5/1.75/20px · l 2/1.125/16px · m 1.4375/1/12px · s 1.125/0.875/11px · pad 3.125/1 · gap 1.5625/0.75 (40/20px at 1440; footer keeps 1.25rem side padding).
 - Vertical spacing tokens (desktop rem / mobile rem)
   - `--space-section` 12.5 / 6 for top and bottom content section padding and footer top padding.
   - `--space-head` 6.25 / 3 from a section header to its content.

@@ -48,9 +48,9 @@
 
 /* Declared on .mock too: var(--floor) resolves on the element that declares the token. */
 :root, .mock {
-  /* Layout: desktop grid = 20px side padding, 2 columns, 20px gap (Figma 1440: cols 690 + 690). */
-  --pad: 1.25rem;
-  --gap: 1.25rem;
+  /* Layout: desktop grid = 40px side padding, 2 columns, 20px gap at 1440 (cols 670 + 670). */
+  --pad: 3.125rem;
+  --gap: 1.5625rem;
 
   /* Vertical spacing: section edges, header to content, major blocks, eyebrow to heading. */
   --space-section: 12.5rem;

@@ -54,15 +54,14 @@ const { about } = getContent(Astro.currentLocale);
   .about {
     display: grid;
     place-items: center;
-    min-height: 50.1875rem;
-    padding-block: var(--space-section);
+    padding-block: 15.625rem;
     text-align: center;
   }
 
   .about-content {
     display: grid;
-    gap: var(--space-head);
-    max-width: 73.75rem;
+    gap: var(--space-block);
+    max-width: 48.828rem;
     margin-inline: auto;
   }
 
@@ -78,9 +77,9 @@ const { about } = getContent(Astro.currentLocale);
   .statement :global(.statement-line) { display: contents; }
 
   @media (max-width: 479.98px) {
-    .about { min-height: 100svh; }
+    .about { min-height: 100svh; padding-block: var(--space-section); }
 
-    .about-content { max-width: 19.25rem; }
+    .about-content { gap: var(--space-head); max-width: 19.25rem; }
     .statement { text-wrap: balance; }
 
     .statement {

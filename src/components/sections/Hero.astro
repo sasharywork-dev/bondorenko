@@ -86,7 +86,7 @@ const mobile = await getImage({ src: villageMobile, widths: [500, 750, 1000], fo
     display: grid;
     grid-template-columns: minmax(0, 60.25fr) minmax(0, 39.75fr);
     align-items: end;
-    padding: 6.25rem 2rem 2.5rem;
+    padding: 6.25rem var(--pad) 2.5rem;
   }
 
   h1 {
@@ -97,6 +97,8 @@ const mobile = await getImage({ src: villageMobile, widths: [500, 750, 1000], fo
   .hero-actions {
     display: grid;
     gap: 1rem;
+    justify-self: end;
+    width: 100%;
     max-width: max(19.75rem, 237px);
     font-size: var(--fs-m);
     line-height: 1.2;
