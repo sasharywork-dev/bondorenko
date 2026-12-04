@@ -1,4 +1,4 @@
-# Bondarenko landing — rules for agents
+# Investhouse landing — rules for agents
 
 Astro 7, static, one landing page in English and Russian. Plain CSS (scoped `<style>` per component + `src/styles/global.css`). No Tailwind, no JS frameworks. Motion: GSAP 3.15 (ScrollTrigger, SplitText) — generic `data-reveal` / `data-reveal-stagger` / `data-parallax` in `src/lib/motion.ts` + `src/styles/motion.css`; section-specific animations (About fill, Services stack, FAQ accordion, Hero intro) live in each section's `<script>`. Always respect `prefers-reduced-motion` and keep content visible without JS.
 

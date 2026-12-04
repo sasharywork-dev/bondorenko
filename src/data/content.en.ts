@@ -7,7 +7,7 @@ const contacts = {
 };
 
 const meta = {
-  title: 'Houses in Chakvi near Batumi, Georgia — from $205,000 | Bondarenko',
+  title: 'Houses in Chakvi near Batumi, Georgia — from $205,000 | Investhouse',
   description:
     'Houses on terraced plots in Chakvi, 2 km from the sea and 15 min from Batumi. Pay in stages as it’s built. Plot, design, permits and construction in one contract.',
 };
@@ -22,7 +22,7 @@ const nav = [
 ];
 
 const header = {
-  logo: 'Bondarenko',
+  logo: 'Investhouse',
   languageLabel: 'Language',
   languages: { en: 'EN', ru: 'RU' },
   navLabel: 'Main navigation',
@@ -236,7 +236,7 @@ const footer = {
   tagline: 'Country houses\nin Chakvi, Georgia',
   messengers: ['WhatsApp', 'Telegram'],
   navLabel: 'Footer',
-  wordmark: 'Bondarenko',
+  wordmark: 'Investhouse',
   legal: '© 2026 IE Bondarenko · ID 000000000',
   privacy: 'Privacy policy',
   otherLanguage: 'KA',

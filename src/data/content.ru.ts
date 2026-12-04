@@ -5,7 +5,7 @@ import { contactDetails } from './content.shared';
 const content = {
   contacts: { ...contactDetails, address: 'Чакви, Аджария, Грузия' },
   meta: {
-    title: 'Дома в Чакви рядом с Батуми — от $205 000 | Bondarenko',
+    title: 'Дома в Чакви рядом с Батуми — от $205 000 | Investhouse',
     description:
       'Загородные дома на террасированных участках в Чакви: 2 км до моря и 15 мин до Батуми. Участок, проект, разрешения и строительство по одному договору. Поэтапная оплата.',
   },
@@ -18,7 +18,7 @@ const content = {
     { label: 'Контакты', href: '#contacts' },
   ],
   header: {
-    logo: 'Bondarenko',
+    logo: 'Investhouse',
     languageLabel: 'Язык',
     languages: { en: 'EN', ru: 'RU' },
     navLabel: 'Основная навигация',
@@ -220,7 +220,7 @@ const content = {
     tagline: 'Загородные дома\nв Чакви, Грузия',
     messengers: ['WhatsApp', 'Telegram'],
     navLabel: 'Навигация в подвале сайта',
-    wordmark: 'Bondarenko',
+    wordmark: 'Investhouse',
     legal: '© 2026 ИП Бондаренко · ID 000000000',
     privacy: 'Политика конфиденциальности',
     otherLanguage: 'KA',
