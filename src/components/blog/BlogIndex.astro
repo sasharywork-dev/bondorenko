@@ -1,0 +1,70 @@
+---
+// Blog list (/blog/, /ru/blog/).
+import BlogPage from './BlogPage.astro';
+import Icon from '../ui/Icon.astro';
+import { getContent } from '../../data/content';
+import { getLocale, localePath, locales } from '../../lib/locale';
+import { formatDate, getPosts, postPath, readingMinutes } from '../../lib/blog';
+import { nbsp } from '../../lib/nbsp';
+
+const locale = getLocale(Astro.currentLocale);
+const { blog } = getContent(locale);
+const posts = await getPosts(locale);
+Astro.locals.alternates = Object.fromEntries(locales.map((l) => [l, localePath(l, 'blog/')]));
+---
+<BlogPage title={blog.metaTitle} description={blog.metaDescription} path={localePath(locale, 'blog/')}>
+  <section class="band">
+    <div class="frame index">
+      <header class="intro grid-2">
+        <div class="heading">
+          <p class="eyebrow">{blog.eyebrow}</p>
+          <h1 class="t-display pre-line">{blog.h1}</h1>
+        </div>
+        <p class="lead t-l">{blog.lead}</p>
+      </header>
+      {posts.length === 0 ? <p class="t-l">{blog.empty}</p> : (
+        <ol class="posts">
+          {posts.map((post) => (
+            <li class="post grid-2">
+              <p class="meta t-m">
+                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, locale)}</time>
+                <span> · {readingMinutes(post)} {blog.minutes}</span>
+                {post.data.draft && <span class="draft">{blog.draft}</span>}
+              </p>
+              <a class="card" href={postPath(post)}>
+                <h2 class="t-h3 title">{nbsp(post.data.title, locale)}</h2>
+                <p class="t-l muted">{nbsp(post.data.description, locale)}</p>
+                <span class="read t-m">{blog.read} <Icon name="arrow-right" class="link__arrow" /></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  </section>
+</BlogPage>
+
+<style>
+  .index { padding-top: var(--space-section); }
+  .intro { align-items: end; margin-bottom: var(--space-head); }
+  .heading { display: grid; gap: var(--space-eyebrow); }
+  .lead { justify-self: end; width: min(100%, 32.5rem); }
+
+  .post { border-top: 1px solid var(--line); padding-block: 1.25rem var(--space-block); }
+  .post:last-child { border-bottom: 1px solid var(--line); }
+  .meta { display: flex; flex-wrap: wrap; gap: 0 0.25em; align-content: start; color: var(--gray-2); }
+  .draft { flex-basis: 100%; margin-top: 0.5rem; color: var(--ink); }
+
+  .card { display: grid; gap: 1rem; justify-items: start; }
+  .title { margin-bottom: 0.25rem; }
+  .read { display: inline-flex; align-items: center; gap: 0.25em; margin-top: 0.5rem; }
+  .card:hover .title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+  .card:active { opacity: 0.7; }
+
+  @media (max-width: 479.98px) {
+    .intro { row-gap: 1rem; }
+    .lead { justify-self: start; width: 100%; }
+    .post { row-gap: 0.75rem; padding-block: 1rem 2rem; }
+    .card { gap: 0.75rem; }
+  }
+</style>

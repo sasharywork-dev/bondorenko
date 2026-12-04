@@ -2,14 +2,16 @@
 // Mobile menu overlay (below 480px only). Figma: mobile 62:143 (no desktop frame).
 import Button from '../ui/Button.astro';
 import LanguageSwitcher from '../ui/LanguageSwitcher.astro';
+import { getLocale, localePath, navHref } from '../../lib/locale';
 import { getContent, LINK } from '../../data/content';
+const locale = getLocale(Astro.currentLocale);
 const { contacts, contactsSection, header, nav } = getContent(Astro.currentLocale);
 ---
 
 <dialog class="mobile-menu on-dark" id="mobile-menu" aria-label={header.menu}>
   <div class="menu-content">
     <header class="menu-header">
-      <a href={LINK}>{header.logo}</a>
+      <a href={localePath(locale)}>{header.logo}</a>
       <div class="menu-controls">
         <LanguageSwitcher />
         <button type="button" id="mobile-menu-close" autofocus>{header.close}</button>
@@ -17,7 +19,7 @@ const { contacts, contactsSection, header, nav } = getContent(Astro.currentLocal
     </header>
     <nav aria-label={header.navLabel}>
       <ul>
-        {nav.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+        {nav.map(({ href, label }) => <li><a href={navHref(locale, href)}>{label}</a></li>)}
       </ul>
     </nav>
     <div class="menu-contacts">

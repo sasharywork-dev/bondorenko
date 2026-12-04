@@ -19,6 +19,7 @@ const nav = [
   { label: 'Location', href: '#location' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Contacts', href: '#contacts' },
+  { label: 'Blog', href: 'blog/' },
 ];
 
 const header = {
@@ -242,7 +243,24 @@ const footer = {
   otherLanguage: 'KA',
 };
 
-const content = { contacts, meta, nav, header, hero, about, services, houses, investors, location, payment, faq, contactsSection, footer };
+const blog = {
+  metaTitle: 'Blog: buying and building a house in Georgia | Investhouse',
+  metaDescription:
+    'Notes for foreign buyers: owning property in Georgia, residence permits, building on your own plot and renting the house out.',
+  eyebrow: 'Blog',
+  h1: 'Buying a house\nin Georgia',
+  lead: 'Practical notes for foreign buyers: ownership, permits, construction and rental. From the team that builds houses in Chakvi.',
+  read: 'Read article',
+  back: 'All articles',
+  minutes: 'min read',
+  draft: 'Draft · not reviewed yet',
+  ctaTitle: 'Have a question\nabout your house?',
+  ctaText: 'Write to us and we will answer within a day.',
+  cta: 'WhatsApp us',
+  empty: 'No articles yet.',
+};
+
+const content = { contacts, meta, nav, header, hero, about, services, houses, investors, location, payment, faq, contactsSection, footer, blog };
 
 export type Content = typeof content;
 export default content;

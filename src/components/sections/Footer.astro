@@ -1,7 +1,9 @@
 ---
 // Footer (ink band). Figma: desktop 12:215; mobile 30:226 (file Zlo0BTXsSS3UMq96JK6vhX).
 import LanguageSwitcher from '../ui/LanguageSwitcher.astro';
+import { getLocale, navHref } from '../../lib/locale';
 import { getContent, LINK } from '../../data/content';
+const locale = getLocale(Astro.currentLocale);
 const { contacts, footer, nav } = getContent(Astro.currentLocale);
 ---
 <footer id="footer" class="band footer on-dark">
@@ -11,7 +13,7 @@ const { contacts, footer, nav } = getContent(Astro.currentLocale);
       <div class="columns" data-reveal-stagger>
         <nav aria-label={footer.navLabel}>
           <ul>
-            {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+            {nav.map((item) => <li><a href={navHref(locale, item.href)}>{item.label}</a></li>)}
           </ul>
         </nav>
         <ul>

@@ -2,20 +2,24 @@
 // Header (rendered inside Hero). Figma: desktop 1:2325 (Hero), mobile 27:163 (Hero).
 import Button from '../ui/Button.astro';
 import LanguageSwitcher from '../ui/LanguageSwitcher.astro';
+import { getLocale, localePath, navHref } from '../../lib/locale';
 import { getContent, LINK } from '../../data/content';
+interface Props { light?: boolean } // light = static ink header on white pages (blog)
+const { light = false } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
 const { header, nav } = getContent(Astro.currentLocale);
 ---
 
-<header class="header frame on-dark" id="header">
-  <a class="logo" href={LINK}>{header.logo}</a>
+<header class:list={['header frame', light ? 'header--light' : 'on-dark']} id="header">
+  <a class="logo" href={localePath(locale)}>{header.logo}</a>
   <div class="desktop-controls">
     <nav aria-label={header.navLabel}>
       <ul>
-        {nav.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+        {nav.map(({ label, href }) => <li><a href={navHref(locale, href)}>{label}</a></li>)}
       </ul>
     </nav>
     <LanguageSwitcher />
-    <Button variant="photo" href={LINK} class="header-cta">{header.cta}</Button>
+    <Button variant={light ? 'primary' : 'photo'} href={LINK} class="header-cta">{header.cta}</Button>
   </div>
   <button
     class="menu-toggle"
@@ -39,6 +43,12 @@ const { header, nav } = getContent(Astro.currentLocale);
     justify-content: space-between;
     align-items: center;
     gap: max(8px, 1.25rem);
+  }
+
+  .header--light {
+    position: relative;
+    inset: auto;
+    padding-top: 1.75rem;
   }
 
   .logo {
@@ -82,6 +92,8 @@ const { header, nav } = getContent(Astro.currentLocale);
       inset-block-start: 0.5rem;
       padding-inline: var(--pad);
     }
+
+    .header--light { padding-top: 0.5rem; }
 
     .desktop-controls { display: none; }
 

@@ -40,6 +40,12 @@ Astro 7, static, one landing page in English and Russian. Plain CSS (scoped `<st
 - Components read copy with `getContent(Astro.currentLocale)` from `src/data/content.ts`. Keep English and Russian content in sync. Russian translation drafts require review by a native editor.
 - `getContent()` applies `nbsp()` from `src/lib/nbsp.ts` to display strings. English keeps short words with the following word. Russian additionally keeps one- and two-letter words (including short prepositions and conjunctions) with the following word, joins an em dash to preceding text, and joins numbers with км, мин, м², мес. and %. Use narrow nonbreaking spaces in Russian prices.
 
+## Blog
+- Posts are Markdown in `src/content/blog/<locale>/<slug>.md` (collection in `src/content.config.ts`, frontmatter: `title`, `description`, `date`, `draft`). The same slug in `en/` and `ru/` = translations; the language switcher links them, or falls back to the other blog list.
+- `draft: true` shows a "draft" label and adds `noindex`. Remove it once the copy and facts are reviewed. Keep numbers consistent with `content.*.ts` (prices, timings, residence-permit threshold).
+- Pages: `src/pages/blog/` and `src/pages/ru/blog/` → `src/components/blog/` (BlogPage shell with `<Header light />`, BlogIndex, BlogPost). Helpers in `src/lib/blog.ts`. UI copy is `blog` in the locale files.
+- Nav hrefs in the copy are `#section` or a path relative to the locale root (`blog/`); render them with `navHref()` from `src/lib/locale.ts`.
+
 ## Fonts
 - Use `--font-head` for `.t-display` (including the hero H1), `.t-h3`, `.t-h4`, the About statement, investor yield, Services step numbers, payment percentages and footer wordmark. Headings track at −3%. English uses Host Grotesk 400. Russian uses Mazzard M Light 350 via `:lang(ru)`.
 - Use `--font-body` for all other copy. Inter Variable 400 with optical size fixed at 32 renders Inter Display in both languages. Body tracking is −1%.

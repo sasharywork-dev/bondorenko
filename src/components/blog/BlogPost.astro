@@ -1,0 +1,82 @@
+---
+// Blog article (/blog/<slug>/, /ru/blog/<slug>/).
+import { render } from 'astro:content';
+import BlogPage from './BlogPage.astro';
+import Icon from '../ui/Icon.astro';
+import { getContent } from '../../data/content';
+import { getLocale, localePath, locales } from '../../lib/locale';
+import { formatDate, getPosts, postPath, postSlug, readingMinutes, type Post } from '../../lib/blog';
+import { nbsp } from '../../lib/nbsp';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const { blog } = getContent(locale);
+const { Content } = await render(post);
+
+// Switcher: the same slug in the other language, else that language's blog list.
+const alternates: Partial<Record<(typeof locales)[number], string>> = {};
+for (const l of locales) {
+  const twin = (await getPosts(l)).find((p) => postSlug(p) === postSlug(post));
+  alternates[l] = twin ? postPath(twin) : localePath(l, 'blog/');
+}
+Astro.locals.alternates = alternates;
+---
+<BlogPage title={`${post.data.title} | Investhouse`} description={post.data.description} path={postPath(post)} noindex={post.data.draft}>
+  <article class="band">
+    <div class="frame article">
+      <a class="back t-m" href={localePath(locale, 'blog/')}><Icon name="arrow-right" class="back__arrow" /> {blog.back}</a>
+      <header class="head">
+        <p class="meta t-m">
+          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, locale)}</time>
+          <span> · {readingMinutes(post)} {blog.minutes}</span>
+          {post.data.draft && <span class="draft">{blog.draft}</span>}
+        </p>
+        <h1 class="t-display">{nbsp(post.data.title, locale)}</h1>
+      </header>
+      <div class="body grid-2">
+        <p class="lead t-l">{nbsp(post.data.description, locale)}</p>
+        <div class="prose"><Content /></div>
+      </div>
+    </div>
+  </article>
+</BlogPage>
+
+<style>
+  .article { padding-top: var(--space-head); }
+  .back { display: inline-flex; align-items: center; gap: 0.375em; color: var(--gray); }
+  .back:hover { color: var(--ink); }
+  .back :global(.back__arrow) { width: 0.75em; height: 0.75em; rotate: 180deg; }
+
+  .head { display: grid; gap: var(--space-eyebrow); max-width: 75rem; margin-block: var(--space-block) var(--space-head); }
+  .meta { display: flex; flex-wrap: wrap; gap: 0 0.25em; color: var(--gray-2); }
+  .draft { flex-basis: 100%; margin-top: 0.5rem; color: var(--ink); }
+
+  .body { align-items: start; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+  .lead { max-width: 32.5rem; }
+
+  /* Markdown body. Sizes come from the type tokens so the text floors apply. */
+  .prose { font-size: var(--fs-l); line-height: 1.4; max-width: 46rem; }
+  .prose :global(:is(p, ul, ol)) { margin: 0 0 1em; }
+  .prose :global(h2) {
+    --tracking: -0.03em;
+    margin: 2em 0 0.75em;
+    font-family: var(--font-head); font-weight: var(--weight-head); font-variation-settings: normal;
+    font-size: var(--fs-h3); line-height: 1;
+  }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(h3) { margin: 1.5em 0 0.5em; font-size: var(--fs-l); }
+  .prose :global(li) { position: relative; padding-left: 1.25em; margin-bottom: 0.4em; }
+  .prose :global(ul > li::before) { content: '—'; position: absolute; left: 0; color: var(--gray); }
+  .prose :global(ol) { counter-reset: item; }
+  .prose :global(ol > li::before) { counter-increment: item; content: counter(item) '.'; position: absolute; left: 0; color: var(--gray); }
+  .prose :global(a) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+  .prose :global(strong) { font-weight: 500; }
+  .prose :global(blockquote) { margin: 1.5em 0; padding-left: 1em; border-left: 1px solid var(--line); color: var(--gray); }
+
+  @media (max-width: 479.98px) {
+    .head { margin-block: 2rem var(--space-block); }
+    .body { row-gap: 1.5rem; padding-top: 1rem; }
+    .prose { line-height: 1.45; }
+  }
+</style>

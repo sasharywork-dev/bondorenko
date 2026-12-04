@@ -10,9 +10,10 @@ const languages = inFooter ? [...locales].reverse() : locales;
 ---
 <nav class="language-switcher" aria-label={header.languageLabel}>
   {languages.map((language, index) => (
+    // Astro.locals.alternates: the same page in the other language, set by blog pages.
     <>
       {index > 0 && <span aria-hidden="true">·</span>}
-      <a href={localePath(language)} hreflang={language} lang={language}
+      <a href={Astro.locals.alternates?.[language] ?? localePath(language)} hreflang={language} lang={language}
         aria-current={language === locale ? 'page' : undefined}>{header.languages[language]}</a>
     </>
   ))}

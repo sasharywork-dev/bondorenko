@@ -1,0 +1,42 @@
+---
+// Shell for blog pages: light header, page content, ask-us band, footer. No Figma frame yet.
+import Base from '../../layouts/Base.astro';
+import Header from '../sections/Header.astro';
+import MobileMenu from '../sections/MobileMenu.astro';
+import StickyWhatsApp from '../sections/StickyWhatsApp.astro';
+import Footer from '../sections/Footer.astro';
+import Button from '../ui/Button.astro';
+import { getContent } from '../../data/content';
+
+interface Props { title: string; description: string; path: string; noindex?: boolean }
+const { blog, contacts } = getContent(Astro.currentLocale);
+---
+<Base {...Astro.props}>
+  <Header light />
+  <main class="blog-main">
+    <slot />
+    <section class="band ask on-dark" aria-labelledby="ask-title">
+      <div class="frame ask-inner grid-2">
+        <h2 class="t-display pre-line" id="ask-title">{blog.ctaTitle}</h2>
+        <div class="ask-copy">
+          <p class="t-l">{blog.ctaText}</p>
+          <Button variant="inverse" href={contacts.whatsapp} icon="whatsapp">{blog.cta}</Button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <MobileMenu />
+  <StickyWhatsApp />
+</Base>
+
+<style>
+  .ask { margin-top: var(--space-section); background: var(--ink); color: var(--white); border-bottom: 1px solid rgb(255 255 255 / 0.15); }
+  .ask-inner { padding-block: var(--space-section); align-items: end; }
+  .ask-copy { display: grid; gap: var(--space-block); justify-items: start; justify-self: end; width: min(100%, 32.5rem); }
+
+  @media (max-width: 479.98px) {
+    .ask-inner { row-gap: var(--space-block); }
+    .ask-copy { justify-self: start; width: 100%; }
+  }
+</style>
