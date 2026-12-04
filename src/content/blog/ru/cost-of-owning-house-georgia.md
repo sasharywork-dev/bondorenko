@@ -2,8 +2,8 @@
 title: Сколько стоит владеть домом в Грузии
 description: Налог на имущество и землю, коммунальные платежи, уход за домом и страховка в Аджарии — и что меняется, если дом сдавать.
 date: 2026-11-28
-cover: ../../../assets/img/house-terrace.jpg
-coverAlt: Terrace House — визуализация проекта
+cover: ../../../assets/img/house-interior.jpg
+coverAlt: Гостиная загородного дома с выходом на террасу и в сад
 draft: true
 ---
 
