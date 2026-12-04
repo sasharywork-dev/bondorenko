@@ -1,6 +1,7 @@
 ---
-// Blog list (/blog/, /ru/blog/).
+// Blog list (/blog/, /ru/blog/). Figma aV4nEYlHjHS9xbkdOvJIlI: desktop 179:160, mobile 180:301.
 import BlogPage from './BlogPage.astro';
+import PostCover from './PostCover.astro';
 import Icon from '../ui/Icon.astro';
 import { getContent } from '../../data/content';
 import { getLocale, localePath, locales } from '../../lib/locale';
@@ -9,62 +10,151 @@ import { nbsp } from '../../lib/nbsp';
 
 const locale = getLocale(Astro.currentLocale);
 const { blog } = getContent(locale);
-const posts = await getPosts(locale);
+const [featured, ...rest] = await getPosts(locale);
 Astro.locals.alternates = Object.fromEntries(locales.map((l) => [l, localePath(l, 'blog/')]));
 ---
 <BlogPage title={blog.metaTitle} description={blog.metaDescription} path={localePath(locale, 'blog/')}>
   <section class="band">
     <div class="frame index">
       <header class="intro grid-2">
-        <div class="heading">
-          <p class="eyebrow">{blog.eyebrow}</p>
-          <h1 class="t-display pre-line">{blog.h1}</h1>
-        </div>
+        <h1 class="headline">{blog.h1}</h1>
         <p class="lead t-l">{blog.lead}</p>
       </header>
-      {posts.length === 0 ? <p class="t-l">{blog.empty}</p> : (
-        <ol class="posts">
-          {posts.map((post) => (
-            <li class="post grid-2">
+
+      {!featured ? <p class="t-l">{blog.empty}</p> : (
+        <a class="featured grid-2" href={postPath(featured)}>
+          <div class="f-text">
+            <div class="f-top">
               <p class="meta t-m">
-                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, locale)}</time>
-                <span> · {readingMinutes(post)} {blog.minutes}</span>
-                {post.data.draft && <span class="draft">{blog.draft}</span>}
+                <time datetime={featured.data.date.toISOString()}>{formatDate(featured.data.date, locale)}</time>
+                <span>· {readingMinutes(featured)} {blog.minutes}</span>
+                {featured.data.draft && <span class="draft">{blog.draft}</span>}
               </p>
-              <a class="card" href={postPath(post)}>
-                <h2 class="t-h3 title">{nbsp(post.data.title, locale)}</h2>
-                <p class="t-l muted">{nbsp(post.data.description, locale)}</p>
-                <span class="read t-m">{blog.read} <Icon name="arrow-right" class="link__arrow" /></span>
-              </a>
-            </li>
-          ))}
-        </ol>
+              <h2 class="t-display f-title title">{nbsp(featured.data.title, locale)}</h2>
+            </div>
+            <div class="f-bottom">
+              <p class="t-l muted f-desc">{nbsp(featured.data.description, locale)}</p>
+              <span class="read t-m">{blog.read}&nbsp;<Icon name="arrow-right" class="link__arrow" /></span>
+            </div>
+          </div>
+          <PostCover
+            post={featured}
+            class="f-cover"
+            eager
+            widths={[360, 720, 1000, 1400, 1860]}
+            sizes="(max-width: 479.98px) 91.8vw, (max-width: 1920px) 48.33vw, 928px"
+          />
+        </a>
       )}
     </div>
   </section>
+
+  {rest.length > 0 && (
+    <section class="band">
+      <ol class="frame rows" start="2">
+        {rest.map((post, i) => (
+          <li>
+            <a class="row" href={postPath(post)}>
+              <span class="num t-m" aria-hidden="true">{String(i + 2).padStart(2, '0')}</span>
+              <PostCover
+                post={post}
+                class="r-cover"
+                widths={[360, 720, 900]}
+                sizes="(max-width: 479.98px) 91.8vw, (max-width: 1920px) 22.57vw, 433px"
+              />
+              <div class="r-text">
+                <h2 class="r-title title">{nbsp(post.data.title, locale)}</h2>
+                <p class="t-l muted r-desc">{nbsp(post.data.description, locale)}</p>
+              </div>
+              <p class="meta t-m r-meta">
+                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, locale)}</time>
+                <span class="r-minutes">· {readingMinutes(post)} {blog.minutes}</span>
+                {post.data.draft && <span class="draft">{blog.draft}</span>}
+              </p>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
 </BlogPage>
 
 <style>
   .index { padding-top: var(--space-section); }
+
+  /* Intro: 200px headline left, lead bottom-aligned in the right column. */
   .intro { align-items: end; margin-bottom: var(--space-head); }
-  .heading { display: grid; gap: var(--space-eyebrow); }
-  .lead { justify-self: end; width: min(100%, 32.5rem); }
+  .headline {
+    --tracking: -0.03em;
+    font-family: var(--font-head); font-weight: var(--weight-head); font-variation-settings: normal;
+    font-size: max(20px, 15.625rem); line-height: 1;
+  }
+  .lead { width: min(100%, 40.625rem); }
 
-  .post { border-top: 1px solid var(--line); padding-block: 1.25rem var(--space-block); }
-  .post:last-child { border-bottom: 1px solid var(--line); }
-  .meta { display: flex; flex-wrap: wrap; gap: 0 0.25em; align-content: start; color: var(--gray-2); }
+  .meta { display: flex; flex-wrap: wrap; gap: 0 0.25em; color: var(--gray-2); }
   .draft { flex-basis: 100%; margin-top: 0.5rem; color: var(--ink); }
+  .title { overflow-wrap: break-word; }
+  a:hover .title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.1em; }
+  a:active { opacity: 0.7; }
 
-  .card { display: grid; gap: 1rem; justify-items: start; }
-  .title { margin-bottom: 0.25rem; }
-  .read { display: inline-flex; align-items: center; gap: 0.25em; margin-top: 0.5rem; }
-  .card:hover .title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
-  .card:active { opacity: 0.7; }
+  /* Featured (latest) post: text left, 670x500 cover right. */
+  .featured { border-top: 1px solid var(--line); padding-top: 1.5625rem; }
+  .f-text { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-block); min-width: 0; }
+  .f-top { display: grid; gap: 1.5rem; }
+  .f-title { max-width: 50rem; }
+  .f-bottom { display: grid; gap: 3.125rem; justify-items: start; }
+  .f-desc { max-width: 40.625rem; }
+  .read { display: inline-flex; align-items: center; }
+  .featured :global(.f-cover) { aspect-ratio: 670 / 500; }
+
+  /* Other posts: number | 325x220 cover | title, description, date. */
+  .rows { padding-top: var(--space-section); }
+  .rows li { border-top: 1px solid var(--line); }
+  .rows li:last-child { border-bottom: 1px solid var(--line); }
+  .row {
+    --col: calc((100% - 3 * var(--gap)) / 4);
+    display: grid;
+    grid-template-columns: var(--col) var(--col) 1fr;
+    grid-template-rows: 1fr auto;
+    grid-template-areas: 'num cover text' 'num cover meta';
+    column-gap: var(--gap);
+    row-gap: 2.8125rem;
+    padding-block: 1.5625rem 3.125rem;
+  }
+  .num { grid-area: num; color: var(--gray-2); }
+  .row :global(.r-cover) { grid-area: cover; aspect-ratio: 325 / 220; align-self: start; }
+  .r-text { grid-area: text; display: grid; gap: 1.25rem; align-content: start; min-width: 0; }
+  .r-title {
+    --tracking: -0.03em;
+    max-width: 48.4375rem;
+    font-family: var(--font-head); font-weight: var(--weight-head); font-variation-settings: normal;
+    font-size: max(20px, 3.125rem); line-height: 1;
+  }
+  .r-desc { max-width: 43.75rem; }
+  .r-meta { grid-area: meta; }
 
   @media (max-width: 479.98px) {
-    .intro { row-gap: 1rem; }
-    .lead { justify-self: start; width: 100%; }
-    .post { row-gap: 0.75rem; padding-block: 1rem 2rem; }
-    .card { gap: 0.75rem; }
+    .intro { row-gap: 1.5rem; }
+    .headline { font-size: 6rem; }
+    .lead { width: 100%; }
+
+    .featured { padding-top: 1rem; row-gap: 1.5rem; }
+    .featured :global(.f-cover) { order: -1; aspect-ratio: 358 / 260; }
+    .f-text { gap: 1rem; }
+    .f-top { gap: 1rem; }
+    .f-bottom { gap: 1rem; }
+
+    .row {
+      grid-template-columns: auto 1fr;
+      grid-template-rows: auto;
+      grid-template-areas: 'num meta' 'cover cover' 'text text';
+      gap: 1rem;
+      padding-block: 1rem 2rem;
+    }
+    .row :global(.r-cover) { aspect-ratio: 358 / 240; }
+    .r-text { gap: 0.75rem; }
+    .r-title { font-size: var(--fs-h3); }
+    .r-meta { justify-content: end; text-align: right; }
+    .r-minutes { display: none; }
   }
 </style>

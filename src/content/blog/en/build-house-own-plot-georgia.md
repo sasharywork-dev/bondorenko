@@ -2,12 +2,14 @@
 title: Building a house on your own plot in Georgia
 description: What it costs, how long it takes and what happens at each stage, from checking the land to registering the finished house.
 date: 2026-11-24
+cover: ../../../assets/img/house-forest.jpg
+coverAlt: Forest House, a two-storey house on a terraced plot
 draft: true
 ---
 
 ## How much it costs
 
-A turnkey house on your own plot costs **from $900/m²**. The exact price depends on the plot (slope, access, utilities, soil) and on the design. For a 140 m² house that means from about $126,000 for construction, without the land.
+A turnkey house on your own plot costs **from $600/m²**. The exact price depends on the plot (slope, access, utilities, soil) and on the design. For a 140 m² house that means from about $84,000 for construction, without the land.
 
 The price in the contract is fixed. You pay in stages, each after that part of the house is finished.
 

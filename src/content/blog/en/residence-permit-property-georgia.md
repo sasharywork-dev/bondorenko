@@ -1,13 +1,15 @@
 ---
 title: Does buying property in Georgia give a residence permit?
-description: Owning property above a set value can qualify you for a short-term residence permit. How it works and what to prepare.
+description: Owning property above a set value can qualify you for a residence permit. How it works and what to prepare.
 date: 2026-11-17
+cover: ../../../assets/img/step-5.png
+coverAlt: Sketch of a finished house with a terrace
 draft: true
 ---
 
 ## The short answer
 
-Yes. Owning non-agricultural property in Georgia with an assessed market value above the GEL equivalent of **$150,000** can qualify you for a short-term residence permit. A house in Chakvi from $205,000 is above that threshold.
+Yes. Owning non-agricultural property in Georgia with an assessed market value above the GEL equivalent of **$150,000** can qualify you for a residence permit. A house in Chakvi from $190,000 is above that threshold.
 
 The rules and thresholds change from time to time, so we check the current requirements for your case before you buy.
 

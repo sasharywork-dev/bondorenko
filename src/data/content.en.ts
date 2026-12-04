@@ -7,7 +7,7 @@ const contacts = {
 };
 
 const meta = {
-  title: 'Houses in Chakvi near Batumi, Georgia — from $205,000 | Investhouse',
+  title: 'Houses in Chakvi near Batumi, Georgia — from $190,000 | Investhouse',
   description:
     'Houses on terraced plots in Chakvi, 2 km from the sea and 15 min from Batumi. Pay in stages as it’s built. Plot, design, permits and construction in one contract.',
 };
@@ -34,7 +34,7 @@ const header = {
 
 const hero = {
   h1: 'Country houses\nin Chakvi',
-  lead: 'Turnkey houses 15 minutes from Batumi, from $205,000. We find the plot, design the house, get the permits and build it.',
+  lead: 'Turnkey houses 15 minutes from Batumi, from $190,000. We find the plot, design the house, get the permits and build it.',
   cta: 'See the houses',
 };
 
@@ -88,7 +88,7 @@ const services = {
       image: 'step-5',
     },
   ],
-  priceLine: 'Building on your plot: from $900/m²',
+  priceLine: 'Building on your plot: from $600/m²',
   cta: 'Get a construction estimate for your plot →',
 };
 
@@ -109,7 +109,7 @@ const houses = {
     {
       name: 'Terrace House',
       specs: '128 m² · 2 floors · 2 bedrooms',
-      details: ['Plot 300 m² · 2 km to the sea', 'Chakvi, 2026 · from $205,000'],
+      details: ['Plot 300 m² · 2 km to the sea', 'Chakvi, 2026 · from $190,000'],
       view: 'View house →',
       tour: 'Book a video tour →',
       alt: 'Terrace House, project visualisation of a two-storey house with a large terrace in Chakvi',
@@ -127,7 +127,7 @@ const investors = {
   rows: [
     { label: 'Full ownership', value: 'Foreigners own the house and the land on the same terms as Georgian citizens' },
     { label: 'Rental management', value: 'We handle listings, check-ins, cleaning and monthly reports' },
-    { label: 'Residence permit', value: 'Property valued above $150,000 can qualify you for a short-term residence permit*' },
+    { label: 'Residence permit', value: 'Property valued above $150,000 can qualify you for a residence permit*' },
   ],
   cta: 'Get the investor presentation',
   footnote: '* Estimate. Exact terms are discussed at a consultation.',
@@ -160,13 +160,13 @@ const payment = {
   eyebrow: 'Payment in stages',
   h2: 'Pay as your\nhouse is built',
   description:
-    'Example for Terrace House at $205,000. You pay in four stages, each after that part of the house is finished.',
+    'You pay in four stages: the first when you sign the contract, the rest as each part of the house is finished.',
   // pct = share of this stage; bars are cumulative (30, 60, 90, 100).
   stages: [
-    { pct: 30, amount: '$61,500', label: 'Reservation and contract' },
-    { pct: 30, amount: '$61,500', label: 'Concrete frame' },
-    { pct: 30, amount: '$61,500', label: 'Roof, facades, windows' },
-    { pct: 10, amount: '$20,500', label: 'Handover and registration' },
+    { pct: 30, label: 'Reservation and contract' },
+    { pct: 30, label: 'Concrete frame' },
+    { pct: 30, label: 'Roof, facades, windows' },
+    { pct: 10, label: 'Handover and registration' },
   ],
   terms: [
     { label: 'Contract', value: 'Fixed price and dates. Signed in English, Russian and Georgian' },
@@ -186,7 +186,7 @@ const faq = {
     },
     {
       q: 'How much does a house in Chakvi cost?',
-      a: 'Our houses start at $205,000. The price includes the plot, the finished house, landscaping and registration.',
+      a: 'Our houses start at $190,000. The price includes the plot, the finished house, landscaping and registration.',
     },
     {
       q: 'How long does construction take?',
@@ -202,7 +202,7 @@ const faq = {
     },
     {
       q: 'Does buying a house give a residence permit?',
-      a: 'Owning non-agricultural property in Georgia with an assessed market value above the GEL equivalent of $150,000 can qualify you for a short-term residence permit. We check the current rules for your case at a consultation.',
+      a: 'Owning non-agricultural property in Georgia with an assessed market value above the GEL equivalent of $150,000 can qualify you for a residence permit. We check the current rules for your case at a consultation.',
     },
     {
       q: "Can I rent the house out while I'm away?",
@@ -210,7 +210,7 @@ const faq = {
     },
     {
       q: 'How much does it cost to build on my own plot?',
-      a: 'From $900/m² for a turnkey house. The exact price depends on the plot and the design.',
+      a: 'From $600/m² for a turnkey house. The exact price depends on the plot and the design.',
     },
   ],
   cta: "Didn't find your answer? Ask on WhatsApp →",
@@ -247,11 +247,12 @@ const blog = {
   metaTitle: 'Blog: buying and building a house in Georgia | Investhouse',
   metaDescription:
     'Notes for foreign buyers: owning property in Georgia, residence permits, building on your own plot and renting the house out.',
-  eyebrow: 'Blog',
-  h1: 'Buying a house\nin Georgia',
+  h1: 'Blog',
   lead: 'Practical notes for foreign buyers: ownership, permits, construction and rental. From the team that builds houses in Chakvi.',
   read: 'Read article',
   back: 'All articles',
+  more: 'Read more',
+  published: 'Published',
   minutes: 'min read',
   draft: 'Draft · not reviewed yet',
   ctaTitle: 'Have a question\nabout your house?',

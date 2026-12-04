@@ -1,7 +1,8 @@
 ---
-// Blog article (/blog/<slug>/, /ru/blog/<slug>/).
+// Blog article (/blog/<slug>/, /ru/blog/<slug>/). Figma aV4nEYlHjHS9xbkdOvJIlI: desktop 180:160, mobile 180:391.
 import { render } from 'astro:content';
 import BlogPage from './BlogPage.astro';
+import PostCover from './PostCover.astro';
 import Icon from '../ui/Icon.astro';
 import { getContent } from '../../data/content';
 import { getLocale, localePath, locales } from '../../lib/locale';
@@ -13,6 +14,11 @@ const { post } = Astro.props;
 const locale = getLocale(Astro.currentLocale);
 const { blog } = getContent(locale);
 const { Content } = await render(post);
+const date = formatDate(post.data.date, locale);
+const minutes = `${readingMinutes(post)} ${blog.minutes}`;
+
+// "Read more": the three latest other posts in this language.
+const more = (await getPosts(locale)).filter((p) => p.id !== post.id).slice(0, 3);
 
 // Switcher: the same slug in the other language, else that language's blog list.
 const alternates: Partial<Record<(typeof locales)[number], string>> = {};
@@ -25,58 +31,152 @@ Astro.locals.alternates = alternates;
 <BlogPage title={`${post.data.title} | Investhouse`} description={post.data.description} path={postPath(post)} noindex={post.data.draft}>
   <article class="band">
     <div class="frame article">
-      <a class="back t-m" href={localePath(locale, 'blog/')}><Icon name="arrow-right" class="back__arrow" /> {blog.back}</a>
       <header class="head">
-        <p class="meta t-m">
-          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, locale)}</time>
-          <span> · {readingMinutes(post)} {blog.minutes}</span>
-          {post.data.draft && <span class="draft">{blog.draft}</span>}
-        </p>
-        <h1 class="t-display">{nbsp(post.data.title, locale)}</h1>
+        <a class="back t-m" href={localePath(locale, 'blog/')}><Icon name="arrow-right" class="back__arrow" />{blog.back}</a>
+        <div class="title-block">
+          <p class="meta t-m">
+            <time datetime={post.data.date.toISOString()}>{date}</time>
+            <span>· {minutes}</span>
+            {post.data.draft && <span class="draft">{blog.draft}</span>}
+          </p>
+          <h1 class="t-display title">{nbsp(post.data.title, locale)}</h1>
+        </div>
       </header>
+      <PostCover
+        post={post}
+        class="a-cover"
+        eager
+        widths={[360, 720, 1100, 1500, 1900, 2720]}
+        sizes="(max-width: 479.98px) 91.8vw, (max-width: 1920px) 94.44vw, 1813px"
+      />
       <div class="body grid-2">
-        <p class="lead t-l">{nbsp(post.data.description, locale)}</p>
+        <aside class="aside">
+          <p class="t-l">{nbsp(post.data.description, locale)}</p>
+          <p class="a-meta t-m">
+            <span>{blog.published} {date}</span>
+            <span class="a-minutes">{minutes}</span>
+          </p>
+        </aside>
         <div class="prose"><Content /></div>
       </div>
     </div>
   </article>
+
+  {more.length > 0 && (
+    <section class="band" aria-labelledby="more-title">
+      <div class="frame more">
+        <div class="more-head">
+          <h2 class="t-h3" id="more-title">{blog.more}</h2>
+          <a class="all link" href={localePath(locale, 'blog/')}>
+            <span class="link__label">{blog.back}</span>&nbsp;<Icon name="arrow-right" class="link__arrow" />
+          </a>
+        </div>
+        <ul class="cards">
+          {more.map((p) => (
+            <li>
+              <a class="card" href={postPath(p)}>
+                <PostCover
+                  post={p}
+                  class="c-cover"
+                  widths={[360, 600, 900, 1180]}
+                  sizes="(max-width: 479.98px) 91.8vw, (max-width: 1920px) 30.56vw, 587px"
+                />
+                <div class="c-info">
+                  <p class="meta t-m">
+                    <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, locale)}</time>
+                    <span>· {readingMinutes(p)} {blog.minutes}</span>
+                  </p>
+                  <h3 class="t-h4 c-title">{nbsp(p.data.title, locale)}</h3>
+                  <p class="t-m muted c-desc">{nbsp(p.data.description, locale)}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 </BlogPage>
 
 <style>
-  .article { padding-top: var(--space-head); }
+  .article { padding-top: var(--space-section); }
+
+  .head { display: grid; gap: 3.125rem; justify-items: start; margin-bottom: var(--space-head); }
   .back { display: inline-flex; align-items: center; gap: 0.375em; color: var(--gray); }
   .back:hover { color: var(--ink); }
   .back :global(.back__arrow) { width: 0.75em; height: 0.75em; rotate: 180deg; }
+  .title-block { display: grid; gap: 1.5rem; }
+  .title { max-width: 85.9375rem; overflow-wrap: break-word; }
 
-  .head { display: grid; gap: var(--space-eyebrow); max-width: 75rem; margin-block: var(--space-block) var(--space-head); }
   .meta { display: flex; flex-wrap: wrap; gap: 0 0.25em; color: var(--gray-2); }
   .draft { flex-basis: 100%; margin-top: 0.5rem; color: var(--ink); }
 
-  .body { align-items: start; border-top: 1px solid var(--line); padding-top: 1.25rem; }
-  .lead { max-width: 32.5rem; }
+  .article :global(.a-cover) { aspect-ratio: 1360 / 700; }
 
-  /* Markdown body. Sizes come from the type tokens so the text floors apply. */
-  .prose { font-size: var(--fs-l); line-height: 1.4; max-width: 46rem; }
-  .prose :global(:is(p, ul, ol)) { margin: 0 0 1em; }
+  /* Body: lead + meta left, Markdown right (600px text inside the 670px column). */
+  .body { align-items: start; padding-top: var(--space-head); }
+  .aside { display: grid; gap: 3.125rem; }
+  .aside .t-l { max-width: 35.15625rem; }
+  .a-meta { display: grid; gap: 0.3125rem; color: var(--gray-2); }
+
+  /* Markdown. Sizes come from the type tokens so the text floors apply. */
+  .prose { font-size: var(--fs-l); line-height: 1.4; max-width: 46.875rem; min-width: 0; overflow-wrap: break-word; }
+  .prose > :global(* + *) { margin-top: 1.875rem; }
   .prose :global(h2) {
     --tracking: -0.03em;
-    margin: 2em 0 0.75em;
     font-family: var(--font-head); font-weight: var(--weight-head); font-variation-settings: normal;
     font-size: var(--fs-h3); line-height: 1;
   }
-  .prose :global(h2:first-child) { margin-top: 0; }
-  .prose :global(h3) { margin: 1.5em 0 0.5em; font-size: var(--fs-l); }
-  .prose :global(li) { position: relative; padding-left: 1.25em; margin-bottom: 0.4em; }
+  .prose > :global(* + h2) { margin-top: 5rem; }
+  .prose :global(h3) { font-weight: 500; }
+  .prose > :global(* + h3) { margin-top: 3.125rem; }
+  .prose :global(li) { position: relative; padding-left: 3.125rem; }
+  .prose :global(li + li) { margin-top: 0.9375rem; }
   .prose :global(ul > li::before) { content: '—'; position: absolute; left: 0; color: var(--gray); }
   .prose :global(ol) { counter-reset: item; }
   .prose :global(ol > li::before) { counter-increment: item; content: counter(item) '.'; position: absolute; left: 0; color: var(--gray); }
   .prose :global(a) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
-  .prose :global(strong) { font-weight: 500; }
-  .prose :global(blockquote) { margin: 1.5em 0; padding-left: 1em; border-left: 1px solid var(--line); color: var(--gray); }
+  .prose :global(:is(strong, b)) { font-weight: 500; }
+  .prose :global(blockquote) { padding-left: 1em; border-left: 1px solid var(--line); color: var(--gray); }
+
+  /* Read more: up to 3 cards, 440x560 covers. */
+  .more { margin-top: var(--space-section); }
+  .more-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem;
+    border-top: 1px solid var(--line);
+    padding-block: 1.5625rem var(--space-head);
+  }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .card { display: grid; gap: 1.5625rem; align-content: start; }
+  .card :global(.c-cover) { aspect-ratio: 440 / 560; }
+  .c-info { display: grid; gap: 0.9375rem; }
+  .c-title { max-width: 32.8125rem; overflow-wrap: break-word; }
+  .c-desc { max-width: 31.25rem; }
+  .card:hover .c-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.1em; }
+  .card:active { opacity: 0.7; }
 
   @media (max-width: 479.98px) {
-    .head { margin-block: 2rem var(--space-block); }
-    .body { row-gap: 1.5rem; padding-top: 1rem; }
-    .prose { line-height: 1.45; }
+    .head { gap: 2rem; }
+    .title-block { gap: 1rem; }
+    .article :global(.a-cover) { aspect-ratio: 358 / 280; }
+
+    .body { row-gap: var(--space-head); }
+    .aside { gap: 1rem; }
+    .a-meta { display: block; }
+    .a-minutes::before { content: ' · '; }
+
+    .prose { line-height: 1.375; }
+    .prose > :global(* + *) { margin-top: 1rem; }
+    .prose > :global(* + h2) { margin-top: 2.5rem; }
+    .prose > :global(* + h3) { margin-top: 2rem; }
+    .prose :global(li) { padding-left: 1.75rem; }
+    .prose :global(li + li) { margin-top: 0.625rem; }
+
+    .more-head { padding-block: 1rem var(--space-head); }
+    .all { display: none; }
+    .cards { grid-template-columns: 1fr; gap: 2.5rem; }
+    .card { gap: 1rem; }
+    .card :global(.c-cover) { aspect-ratio: 358 / 300; }
+    .c-info { gap: 0.5rem; }
   }
 </style>

@@ -1,5 +1,6 @@
 ---
-// Shell for blog pages: light header, page content, ask-us band, footer. No Figma frame yet.
+// Shell for blog pages: light header, page content, ask-us band, footer.
+// Figma aV4nEYlHjHS9xbkdOvJIlI: Ask 179:230 (desktop), 180:351 (mobile).
 import Base from '../../layouts/Base.astro';
 import Header from '../sections/Header.astro';
 import MobileMenu from '../sections/MobileMenu.astro';
@@ -33,10 +34,10 @@ const { blog, contacts } = getContent(Astro.currentLocale);
 <style>
   .ask { margin-top: var(--space-section); background: var(--ink); color: var(--white); border-bottom: 1px solid rgb(255 255 255 / 0.15); }
   .ask-inner { padding-block: var(--space-section); align-items: end; }
-  .ask-copy { display: grid; gap: var(--space-block); justify-items: start; justify-self: end; width: min(100%, 32.5rem); }
+  .ask-copy { display: grid; gap: var(--space-block); justify-items: start; justify-self: start; width: min(100%, 35.15625rem); }
 
   @media (max-width: 479.98px) {
-    .ask-inner { row-gap: var(--space-block); }
+    .ask-inner { row-gap: 1rem; }
     .ask-copy { justify-self: start; width: 100%; }
   }
 </style>

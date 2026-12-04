@@ -2,6 +2,8 @@
 title: Renting out a house near Batumi while you're away
 description: How short-term rental works for a house in Chakvi, what the yield can look like and what a management company takes care of.
 date: 2026-12-01
+cover: ../../../assets/img/village.jpg
+coverAlt: Houses on terraced plots in Chakvi at dusk
 draft: true
 ---
 
