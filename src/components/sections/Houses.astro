@@ -3,12 +3,12 @@
 import { Image } from 'astro:assets';
 import forest from '../../assets/img/house-forest.jpg';
 import terrace from '../../assets/img/house-terrace.jpg';
-
-const photos = [forest, terrace];
-import { houses, LINK } from '../../data/content';
+import { getContent, LINK } from '../../data/content';
 import { splitArrow } from '../../lib/text';
 import TextLink from '../ui/TextLink.astro';
 
+const { houses } = getContent(Astro.currentLocale);
+const photos = [forest, terrace];
 const reports = splitArrow(houses.link);
 ---
 

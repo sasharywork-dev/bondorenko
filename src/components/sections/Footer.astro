@@ -1,6 +1,8 @@
 ---
 // Footer (ink band). Figma: desktop 12:215; mobile 30:226 (file Zlo0BTXsSS3UMq96JK6vhX).
-import { contacts, footer, LINK, nav } from '../../data/content';
+import LanguageSwitcher from '../ui/LanguageSwitcher.astro';
+import { getContent, LINK } from '../../data/content';
+const { contacts, footer, nav } = getContent(Astro.currentLocale);
 ---
 <footer id="footer" class="band footer on-dark">
   <div class="frame inner">
@@ -26,7 +28,7 @@ import { contacts, footer, LINK, nav } from '../../data/content';
     <div class="legal" data-reveal-stagger>
       <p>{footer.legal}</p>
       <a href={LINK}>{footer.privacy}</a>
-      <p>{footer.langs}</p>
+      <LanguageSwitcher footer />
     </div>
   </div>
 </footer>

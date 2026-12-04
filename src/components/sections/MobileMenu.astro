@@ -1,16 +1,21 @@
 ---
 // Mobile menu overlay (below 480px only). Figma: mobile 62:143 (no desktop frame).
 import Button from '../ui/Button.astro';
-import { contacts, contactsSection, header, LINK, nav } from '../../data/content';
+import LanguageSwitcher from '../ui/LanguageSwitcher.astro';
+import { getContent, LINK } from '../../data/content';
+const { contacts, contactsSection, header, nav } = getContent(Astro.currentLocale);
 ---
 
 <dialog class="mobile-menu on-dark" id="mobile-menu" aria-label={header.menu}>
   <div class="menu-content">
     <header class="menu-header">
       <a href={LINK}>{header.logo}</a>
-      <button type="button" id="mobile-menu-close" autofocus>{header.close}</button>
+      <div class="menu-controls">
+        <LanguageSwitcher />
+        <button type="button" id="mobile-menu-close" autofocus>{header.close}</button>
+      </div>
     </header>
-    <nav aria-label={header.menu}>
+    <nav aria-label={header.navLabel}>
       <ul>
         {nav.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
       </ul>
@@ -87,6 +92,8 @@ import { contacts, contactsSection, header, LINK, nav } from '../../data/content
       gap: 1rem;
       font-size: var(--fs-m);
     }
+
+    .menu-controls { display: flex; align-items: center; gap: 0.75rem; }
 
     .menu-header button {
       padding: 0 0 0 0.75rem;

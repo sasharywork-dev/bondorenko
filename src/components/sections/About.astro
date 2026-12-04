@@ -1,6 +1,7 @@
 ---
 // Figma: desktop 1:2347; mobile 27:174
-import { about } from '../../data/content';
+import { getContent } from '../../data/content';
+const { about } = getContent(Astro.currentLocale);
 ---
 
 <section class="band about" id="about" aria-labelledby="about-title">

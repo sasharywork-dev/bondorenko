@@ -1,7 +1,7 @@
 ---
 // Figma: desktop 1:2314; mobile 27:176
 import { Image } from 'astro:assets';
-import { LINK, services } from '../../data/content';
+import { getContent, LINK } from '../../data/content';
 import { splitArrow } from '../../lib/text';
 import TextLink from '../ui/TextLink.astro';
 import step1 from '../../assets/img/step-1.png';
@@ -10,6 +10,7 @@ import step3 from '../../assets/img/step-3.png';
 import step4 from '../../assets/img/step-4.png';
 import step5 from '../../assets/img/step-5.png';
 
+const { services } = getContent(Astro.currentLocale);
 const images = { 'step-1': step1, 'step-2': step2, 'step-3': step3, 'step-4': step4, 'step-5': step5 };
 const cta = splitArrow(services.cta);
 ---
@@ -63,33 +64,22 @@ const cta = splitArrow(services.cta);
   gsap.registerPlugin(ScrollTrigger);
 
   const section = document.querySelector<HTMLElement>('#services')!;
-  const stack = section.querySelector<HTMLElement>('.step-stack')!;
   const intro = section.querySelector<HTMLElement>('.section-intro')!;
   const list = section.querySelector<HTMLOListElement>('.step-list')!;
+  const estimate = section.querySelector<HTMLElement>('.estimate')!;
   const cards = [...list.children] as HTMLElement[];
   const contents = cards.map((card) => card.firstElementChild as HTMLElement);
   const motion = gsap.matchMedia();
 
   motion.add('(prefers-reduced-motion: no-preference)', () => {
-    const desktop = window.matchMedia('(min-width: 480px)');
     let cardHeight: number;
-    let stickyTop: number;
-
-    section.dataset.stacking = '';
 
     function measure() {
-      const introHeight = intro.getBoundingClientRect().height;
-      const contentStyles = contents.map((content) => getComputedStyle(content));
+      const contentHeights = contents.map((content) => content.getBoundingClientRect().height);
       const border = parseFloat(getComputedStyle(cards[0]).borderTopWidth);
-      // Measure the inner layout so GSAP transforms and the previous minimum height don't affect it.
-      cardHeight = Math.ceil(Math.max(...contentStyles.map((style) => parseFloat(style.height))) + border);
-      const cardBottomPadding = parseFloat(contentStyles[0].paddingBottom);
-      const pinIntro = desktop.matches && introHeight + cardHeight - cardBottomPadding <= window.innerHeight;
-
-      stack.toggleAttribute('data-pinned-intro', pinIntro);
-      stickyTop = pinIntro ? introHeight : 0;
-      stack.style.setProperty('--stack-top', `${stickyTop}px`);
-      stack.style.setProperty('--step-height', `${cardHeight}px`);
+      cardHeight = Math.ceil(Math.max(...contentHeights) + border);
+      section.style.setProperty('--step-height', `${cardHeight}px`);
+      section.toggleAttribute('data-stacking', cardHeight <= window.innerHeight);
     }
 
     measure();
@@ -97,29 +87,27 @@ const cta = splitArrow(services.cta);
     const resize = new ResizeObserver(() => ScrollTrigger.refresh());
     [intro, ...contents].forEach((element) => resize.observe(element));
 
-    contents.slice(0, -1).forEach((content, index) => {
-      // The list stays in flow, so these positions are stable even when cards are sticky.
-      const nextPosition = () => cardHeight * (index + 1);
-      gsap.timeline({
-        defaults: { ease: 'none' },
+    cards.forEach((card, index) => {
+      const isLast = index === cards.length - 1;
+      // The list's top gives the next card's flow position even after it sticks.
+      const coverTop = () => isLast ? 'top' : `top+=${cardHeight * (index + 1)}`;
+      gsap.to(card, {
+        '--step-shade': 0.216,
+        ease: 'none',
         scrollTrigger: {
-          trigger: list,
-          start: () => `top+=${nextPosition()} ${Math.min(window.innerHeight, stickyTop + cardHeight)}`,
-          end: () => `top+=${nextPosition()} ${stickyTop}`,
+          trigger: isLast ? estimate : list,
+          start: () => `${coverTop()} ${cardHeight}`,
+          end: () => `${coverTop()} top`,
           scrub: true,
         },
-      })
-        .to(content, { scale: 0.98, duration: 1 }, 0)
-        .to(content, { opacity: 0, duration: 0.3 }, 0.7);
+      });
     });
 
     return () => {
       resize.disconnect();
       ScrollTrigger.removeEventListener('refreshInit', measure);
       delete section.dataset.stacking;
-      stack.removeAttribute('data-pinned-intro');
-      stack.style.removeProperty('--stack-top');
-      stack.style.removeProperty('--step-height');
+      section.style.removeProperty('--step-height');
     };
   });
 
@@ -132,43 +120,63 @@ const cta = splitArrow(services.cta);
   }
 
   #services { position: relative; }
-  #services::after { content: ''; position: absolute; inset: auto 0 0; border-bottom: 1px solid var(--line); }
-
-  .step-stack { position: relative; }
-
-  .intro-track { margin-bottom: var(--space-head); }
-
-  #services[data-stacking] { overflow: clip; }
-  #services[data-stacking] .section-intro { padding-block: var(--pad); }
-
-  .step-stack[data-pinned-intro] {
-    padding-top: calc(var(--stack-top) + var(--space-head));
-  }
-
-  [data-pinned-intro] .intro-track {
+  #services::after {
+    content: '';
     position: absolute;
-    /* The header releases as the final card reaches the shared sticky top. */
-    inset: 0 0 var(--step-height);
-    margin: 0;
-    z-index: 1;
+    inset: auto 0 0;
+    z-index: 2;
+    border-bottom: 1px solid var(--line);
     pointer-events: none;
   }
 
-  [data-pinned-intro] .section-intro {
+  .intro-track { margin-bottom: var(--space-head); }
+
+  #services[data-stacking] {
+    --stack-gutter: max(var(--pad), calc((100vw - 1920px) / 2 + var(--pad)));
+    overflow: clip visible;
+  }
+
+  [data-stacking] .services { padding-bottom: 0; }
+  [data-stacking] .step-stack { display: flow-root; }
+
+  /* Extend the sticky area beneath the price row without adding a gap before Houses. */
+  [data-stacking] .step-list { margin-bottom: calc(-1 * var(--step-height)); }
+
+  [data-stacking] .step-list::after {
+    content: '';
+    display: block;
+    height: var(--step-height);
+  }
+
+  [data-stacking] :is(.step, .estimate) {
+    margin-inline: calc(-1 * var(--stack-gutter));
+    padding-inline: var(--stack-gutter);
+    background: var(--white);
+  }
+
+  [data-stacking] .step {
     position: sticky;
     top: 0;
-    background: var(--white);
-    pointer-events: auto;
-  }
-
-  #services[data-stacking] .step {
-    position: sticky;
-    top: var(--stack-top);
+    z-index: 0;
     min-height: var(--step-height);
-    background: var(--white);
   }
 
-  #services[data-stacking] .step-content { transform-origin: center top; }
+  [data-stacking] .step::after {
+    content: '';
+    position: absolute;
+    inset: -1px 0 0;
+    background: var(--black);
+    opacity: var(--step-shade);
+    pointer-events: none;
+  }
+
+  [data-stacking] .estimate {
+    position: relative;
+    z-index: 1;
+    padding-bottom: var(--space-section);
+  }
+
+  #services[data-stacking] ~ :global(#houses) { background: var(--white); }
 
   .heading {
     display: grid;
@@ -181,7 +189,10 @@ const cta = splitArrow(services.cta);
     padding-top: 2rem;
   }
 
-  .step { border-top: 1px solid var(--line); }
+  .step {
+    --step-shade: 0;
+    border-top: 1px solid var(--line);
+  }
 
   .step-content {
     grid-template-areas:
@@ -233,7 +244,6 @@ const cta = splitArrow(services.cta);
     #services::after { display: none; }
 
     .section-intro { gap: 1rem; }
-    #services[data-stacking] .section-intro { padding-block: 0; }
     .intro-description { justify-self: start; width: 100%; padding-top: 0; }
 
     .step-content {

@@ -2,7 +2,8 @@
 // FAQ. Figma: desktop 12:160; mobile 30:201 (file Zlo0BTXsSS3UMq96JK6vhX).
 import TextLink from '../ui/TextLink.astro';
 import { splitArrow } from '../../lib/text';
-import { faq } from '../../data/content';
+import { getContent } from '../../data/content';
+const { faq } = getContent(Astro.currentLocale);
 const cta = splitArrow(faq.cta);
 ---
 <section id="faq" class="band">

@@ -2,7 +2,8 @@
 // Figma nodes: desktop 5:160; mobile 30:161
 import TextLink from '../ui/TextLink.astro';
 import { splitArrow } from '../../lib/text';
-import { payment } from '../../data/content';
+import { getContent } from '../../data/content';
+const { payment } = getContent(Astro.currentLocale);
 
 let paid = 0;
 const stages = payment.stages.map((stage) => {
@@ -22,7 +23,7 @@ const cta = splitArrow(payment.cta);
         <li class="stage">
           <div class="track"><div class="bar" style={`height: ${stage.total}%`}>
             <div class="share" style={`height: ${(stage.pct / stage.total) * 100}%`}><span class="amount">{stage.amount}</span></div>
-            <span class:list={['pct', stage.total === stage.pct && 'pct--on-ink']}>{stage.pct}%</span>
+            <span class:list={['pct', stage.total === stage.pct && 'pct--on-ink']}>{stage.pct}{payment.percent}</span>
           </div></div>
           <p class="label">{stage.label}</p>
         </li>

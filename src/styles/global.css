@@ -9,6 +9,18 @@
    centred with --pad on each side).
 */
 @import '@fontsource/host-grotesk/400.css';
+@import '@fontsource-variable/inter/opsz.css';
+
+/* Oleh Lishchuk / Pepper Type. Light is listed as free and Web is a separate
+   licence option: https://pprtype.com/fonts/mazzard-m */
+@font-face {
+  font-family: 'Mazzard M';
+  src: url('../assets/fonts/MazzardM-Light.woff2') format('woff2'),
+       url('../assets/fonts/MazzardM-Light.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 350;
+  font-display: swap;
+}
 
 /* ===== Tokens (Figma "Concept") ===== */
 :root {
@@ -21,10 +33,16 @@
   --light: #f2f2f2; /* light cards */
   --number: #e6e6e6; /* big step numbers, hover on white buttons */
 
-  --font: 'Host Grotesk', system-ui, sans-serif;
-  --tracking: -0.03em;
+  --font-head: 'Host Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --weight-head: 400;
+  --tracking: -0.01em;
 
   --floor: 1; /* 1 = type floors on, 0 = off (.mock) */
+}
+:root:lang(ru) {
+  --font-head: 'Mazzard M', system-ui, sans-serif;
+  --weight-head: 350;
 }
 .mock { --floor: 0; }
 
@@ -76,7 +94,9 @@ body {
   margin: 0;
   background: var(--white);
   color: var(--ink);
-  font-family: var(--font);
+  font-family: var(--font-body);
+  font-variation-settings: 'opsz' 32;
+  font-synthesis: none;
   font-weight: 400;
   letter-spacing: var(--tracking);
   line-height: 1.2;
@@ -89,7 +109,7 @@ h1, h2, h3, h4, h5, h6, strong, b { font-weight: inherit; }
 ul, ol { list-style: none; }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
-button, input, textarea { font: inherit; letter-spacing: inherit; color: inherit; }
+button, input, textarea { font: inherit; font-variation-settings: inherit; color: inherit; }
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
@@ -102,9 +122,16 @@ button, input, textarea { font: inherit; letter-spacing: inherit; color: inherit
 .band-bg { position: absolute; inset: 0; z-index: -1; } /* above .band's background, below its content */
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
 @media (max-width: 479.98px) { .grid-2 { grid-template-columns: 1fr; } }
-.pre-line { white-space: pre-line; } /* renders \n from content.ts as line breaks */
+.pre-line { white-space: pre-line; } /* renders \n from the locale copy as line breaks */
 
 /* ===== Type ===== */
+.t-display, .t-h3, .t-h4,
+#about .statement, #investors .yield, #services .step-number, #payment .pct, #footer .wordmark {
+  --tracking: -0.03em;
+  font-family: var(--font-head);
+  font-weight: var(--weight-head);
+  font-variation-settings: normal;
+}
 .t-display { font-size: var(--fs-display); line-height: 1; }
 .t-h3 { font-size: var(--fs-h3); line-height: 1; }
 .t-h4 { font-size: var(--fs-h4); line-height: 1; }

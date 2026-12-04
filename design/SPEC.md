@@ -1,4 +1,4 @@
-# Bondorenko landing — build spec
+# Bondarenko landing — build spec
 
 One-page landing, **English only, no animations** (no scroll effects, no transitions, no sticky-stack effects). Links go nowhere for now (`href="#"`, or `#section` anchors for nav).
 Stack: Astro 7 (`landing/`), plain CSS (scoped `<style>` in each component + `src/styles/global.css`). No Tailwind, no JS frameworks. JS only where unavoidable (mobile menu toggle, FAQ uses native `<details>`).
@@ -42,7 +42,7 @@ If screenshot and content.ts disagree on text, content.ts wins. If screenshot an
 ### Header + Hero (`Header.astro`, `Hero.astro`) — desktop 1440×900, mobile 390×780
 - Hero: full-bleed photo bg, height 100vh desktop (min 700, max 900) / 780 mobile-ish (use `min(100svh, 780px)`; min 640).
 - **Bottom blur overlay**: bottom 50 % of hero: `backdrop-filter: blur(24px)` (16 px mobile) masked with `mask-image: linear-gradient(to bottom, transparent, black 70%)`, plus `linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,.35))`. Text sits above it.
-- Header (inside hero, absolute top, 32 px side padding desktop, top 28): left logo "Bondorenko" 15 px white; right: nav links 13 px white with 20 px gaps, then "EN" 13 px, then white button "WhatsApp us" (16 px, ink text, ~153×47, padding 14×35). Nav link hover = underline (white). Mobile: logo left, "Menu" text button right (15 px), opens MobileMenu.
+- Header (inside hero, absolute top, 32 px side padding desktop, top 28): left logo "Bondarenko" 15 px white; right: nav links 13 px white with 20 px gaps, then "EN" 13 px, then white button "WhatsApp us" (16 px, ink text, ~153×47, padding 14×35). Nav link hover = underline (white). Mobile: logo left, "Menu" text button right (15 px), opens MobileMenu.
 - Hero bottom (desktop, 32 px side padding, bottom 40): left H1 100/100 % white (2 lines); right column (starts ~x 861, width 300) lead 16 px white lh 1.3, below it white button "See the houses" with ↓ icon, 305 wide, space-between. Mobile: H1 48, lead 16, full-width button, padding 16.
 - **StickyWhatsApp** (`StickyWhatsApp.astro`, mobile only): fixed bottom-right 16 px, 56×56 ink square with white WhatsApp icon 28 px, `aria-label="WhatsApp"`. Hidden ≥ 900 px.
 - **MobileMenu** (`MobileMenu.astro`, < 900 px only): full-screen ink overlay (see `mobile/11-menu.png`): top bar logo + "Close" in the same position as hero header; nav items 32 px white with 1 px white/15 % dividers; bottom: white "WhatsApp" button (icon), outline white "Telegram" button (icon), phone number 18 px white/60 % centred. Toggle via small inline script on the "Menu"/"Close" buttons, lock body scroll while open.
@@ -90,7 +90,7 @@ If screenshot and content.ts disagree on text, content.ts wins. If screenshot an
 
 ### Footer (`Footer.astro`) — `desktop/10-footer.png`, `mobile/10-footer.png`
 - Ink background, padding 60 20 20. Top: tagline 32 white (2 lines) left; right column 3 sub-columns: nav links (23 white, 36 px line step), contacts (phone, email, address), messengers (WhatsApp, Telegram).
-- Giant wordmark "Bondorenko" white, ~270 px, spanning full width (fit to container width: use `font-size: 18.75vw` capped 270 px, lh 1).
+- Giant wordmark "Bondarenko" white, ~270 px, spanning full width (fit to container width: use `font-size: 18.75vw` capped 270 px, lh 1).
 - Legal row: © text left, "Privacy policy" centre-ish (starts in right column), "RU · EN · KA" right — all 23 `--line`. Footer links: `--line` → white + underline on hover.
 - Mobile: tagline 24; two columns (nav | contacts + messengers) 18 px; wordmark 68; legal stacked 14.
 

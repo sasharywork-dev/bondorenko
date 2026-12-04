@@ -1,0 +1,25 @@
+---
+import { getContent } from '../../data/content';
+import { getLocale, localePath, locales } from '../../lib/locale';
+
+interface Props { footer?: boolean }
+const { footer: inFooter = false } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const { header, footer } = getContent(locale);
+const languages = inFooter ? [...locales].reverse() : locales;
+---
+<nav class="language-switcher" aria-label={header.languageLabel}>
+  {languages.map((language, index) => (
+    <>
+      {index > 0 && <span aria-hidden="true">·</span>}
+      <a href={localePath(language)} hreflang={language} lang={language}
+        aria-current={language === locale ? 'page' : undefined}>{header.languages[language]}</a>
+    </>
+  ))}
+  {inFooter && <><span aria-hidden="true">·</span><span>{footer.otherLanguage}</span></>}
+</nav>
+
+<style>
+  .language-switcher { display: inline-flex; align-items: center; gap: 0.375em; white-space: nowrap; }
+  a:is(:hover, [aria-current]) { text-decoration: underline; text-underline-offset: 0.2em; }
+</style>

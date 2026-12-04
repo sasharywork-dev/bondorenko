@@ -1,10 +1,15 @@
 ---
 import '../styles/global.css';
 import '../styles/motion.css';
-import { meta } from '../data/content';
+import { getContent } from '../data/content';
+import { getLocale, localePath, locales } from '../lib/locale';
+
+const locale = getLocale(Astro.currentLocale);
+const { meta } = getContent(locale);
+const absoluteUrl = (path: string) => new URL(path, Astro.site ?? Astro.url);
 ---
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <script is:inline>
@@ -21,6 +26,9 @@ import { meta } from '../data/content';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />
+    <link rel="canonical" href={absoluteUrl(localePath(locale))} />
+    {locales.map((language) => <link rel="alternate" hreflang={language} href={absoluteUrl(localePath(language))} />)}
+    <link rel="alternate" hreflang="x-default" href={absoluteUrl(localePath('en'))} />
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/favicon.svg`} />
   </head>
   <body>

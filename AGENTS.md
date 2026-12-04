@@ -1,12 +1,12 @@
-# Bondorenko landing — rules for agents
+# Bondarenko landing — rules for agents
 
-Astro 7, static, one page, English only. Plain CSS (scoped `<style>` per component + `src/styles/global.css`). No Tailwind, no JS frameworks. Motion: GSAP 3.15 (ScrollTrigger, SplitText) — generic `data-reveal` / `data-reveal-stagger` / `data-parallax` in `src/lib/motion.ts` + `src/styles/motion.css`; section-specific animations (About fill, Services stack, FAQ accordion, Hero intro) live in each section's `<script>`. Always respect `prefers-reduced-motion` and keep content visible without JS.
+Astro 7, static, one landing page in English and Russian. Plain CSS (scoped `<style>` per component + `src/styles/global.css`). No Tailwind, no JS frameworks. Motion: GSAP 3.15 (ScrollTrigger, SplitText) — generic `data-reveal` / `data-reveal-stagger` / `data-parallax` in `src/lib/motion.ts` + `src/styles/motion.css`; section-specific animations (About fill, Services stack, FAQ accordion, Hero intro) live in each section's `<script>`. Always respect `prefers-reduced-motion` and keep content visible without JS.
 
-**Read first:** `design/SPEC.md` — per-section build spec (sizes, assets, behaviour). Where SPEC.md and this file disagree on **units, breakpoints or widths**, this file wins (SPEC.md predates the rem migration). `DESIGN.md` in the repo root and `../site/` are outdated — ignore them.
+**Read first:** `design/SPEC.md` — per-section build spec (sizes, assets, behaviour). This file governs locales, fonts, units, breakpoints and widths when the older spec differs. `DESIGN.md` in the repo root and `../site/` are outdated — ignore them.
 
 ## Sources of truth (priority)
 1. `design/desktop/*.png` (1440 wide, 1:1) and `design/mobile/*.png` (390 wide, 1:1). `design/buttons-states.png` for button states.
-2. `src/data/content.ts` — ALL copy. Never hardcode or invent text. `\n` = line break (class `pre-line`).
+2. `src/data/content.en.ts` and `src/data/content.ru.ts` — all copy. The locale files share the same type. Never hardcode or invent text. `\n` = line break (class `pre-line`).
 3. Figma file `Zlo0BTXsSS3UMq96JK6vhX` (read-only, never edit). Node ids are listed in SPEC.md and in each section's header comment.
 
 ## Fluid layout (rem)
@@ -35,8 +35,15 @@ Astro 7, static, one page, English only. Plain CSS (scoped `<style>` per compone
 - Unclassed text inherits the root size (about 4.27px at 480) with no floor — every piece of real copy needs a type class/token or a one-off `max(calc(Npx * var(--floor, 1)), Xrem)`.
 - Buttons are `nowrap` with floored text — check 480–1024 for overflow.
 
-## Copy
-- **No hanging prepositions.** A line must never end on a/an/the/to/of/in/on/at/by/for/from/with/as/and/or/but — put a non-breaking space after them. All strings in `content.ts` go through `nbsp()` from `src/lib/nbsp.ts`. New strings too.
+## Locales and copy
+- Astro i18n serves English at `/` and Russian at `/ru/`. Both routes render `src/layouts/Landing.astro`. Use `localePath()` from `src/lib/locale.ts` for locale links so they respect `import.meta.env.BASE_URL`, including `/bondarenko` on GitHub Pages.
+- Components read copy with `getContent(Astro.currentLocale)` from `src/data/content.ts`. Keep English and Russian content in sync. Russian translation drafts require review by a native editor.
+- `getContent()` applies `nbsp()` from `src/lib/nbsp.ts` to display strings. English keeps short words with the following word. Russian additionally keeps one- and two-letter words (including short prepositions and conjunctions) with the following word, joins an em dash to preceding text, and joins numbers with км, мин, м², мес. and %. Use narrow nonbreaking spaces in Russian prices.
+
+## Fonts
+- Use `--font-head` for `.t-display` (including the hero H1), `.t-h3`, `.t-h4`, the About statement, investor yield, Services step numbers, payment percentages and footer wordmark. Headings track at −3%. English uses Host Grotesk 400. Russian uses Mazzard M Light 350 via `:lang(ru)`.
+- Use `--font-body` for all other copy. Inter Variable 400 with optical size fixed at 32 renders Inter Display in both languages. Body tracking is −1%.
+- Mazzard M Light in `src/assets/fonts/` is by Oleh Lishchuk / Pepper Type. The local TTF includes a copyright notice and no licence text. Pepper Type lists Light as free and offers a separate Web licence option. [Foundry listing](https://pprtype.com/fonts/mazzard-m)
 
 ## Code
 - Tokens only (`--ink`, `--gray`, `--line` … and type classes `.t-display`, `.t-h3`, `.t-h4`, `.t-l`, `.t-m`, `.t-s`, `.eyebrow`). Hardcode only a Figma one-off.
@@ -46,12 +53,12 @@ Astro 7, static, one page, English only. Plain CSS (scoped `<style>` per compone
 - No new npm dependencies without asking.
 
 ## Ownership (shared checkout)
-- **Foundation** (only the orchestrator or the foundation task edits): `src/styles/global.css`, `src/components/ui/*`, `src/layouts/Base.astro`, `src/pages/index.astro`, `src/data/content.ts`, `src/lib/*`, `AGENTS.md`, `design/*`. Need a change there → write it in your report.
+- **Foundation** (only the orchestrator or the foundation task edits): `src/styles/global.css`, `src/components/ui/*`, `src/layouts/*`, `src/pages/*`, `src/data/content*.ts`, `src/lib/*`, `AGENTS.md`, `design/*`. Need a change there → write it in your report.
 - Section files are assigned per task. Touch only the files your task names.
 - Do **not** commit, do not run `git` commands that change state, do not run `npm run build` while other agents work (shared `dist/`) — the orchestrator builds and commits.
 
 ## Verify
-- Dev server: the orchestrator keeps one running on **`http://localhost:4330/`** (hot reload). Port 4321 belongs to another project — never use it. If 4330 is not up: `npx astro dev --port 4330 &`.
-- Screenshots: `node scripts/shots.mjs WIDTH OUT.png [URL]` — full page, real viewport height (100vh/100svh behave normally), prints page height and a `⚠ HORIZONTAL SCROLL` warning if the page overflows. Put images in `/private/tmp/papa-shots/`.
+- Dev server: the orchestrator keeps one running on **`http://localhost:4321/`** (hot reload). Check both `/` and `/ru/`.
+- Screenshots: `node scripts/shots.mjs WIDTH OUT.png URL` — full page, real viewport height (100vh/100svh behave normally), prints page height and a `⚠ HORIZONTAL SCROLL` warning if the page overflows. Put images in `/private/tmp/papa-shots/`. Use `--use-mock-keychain --password-store=basic` for all headless Chrome runs on macOS.
 - Check widths **2400, 1920, 1440, 1024, 768, 480** and mobile **479, 430, 390, 375, 320**. No horizontal scroll anywhere. Use `design/desktop/*` as the 80% scale reference at 1440 and compare 390 with `design/mobile/*`.
 - Report: files changed, what you checked, deviations you could not fix, questions. **If anything is unclear, ask instead of guessing.**

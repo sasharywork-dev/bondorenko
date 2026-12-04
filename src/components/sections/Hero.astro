@@ -3,9 +3,11 @@
 import { getImage } from 'astro:assets';
 import village from '../../assets/img/village.jpg';
 import villageMobile from '../../assets/img/hero-mobile.jpg';
-import { hero, LINK } from '../../data/content';
+import { getContent, LINK } from '../../data/content';
 import Button from '../ui/Button.astro';
 import Header from './Header.astro';
+
+const { hero } = getContent(Astro.currentLocale);
 
 // Art direction: portrait crop on phones, full frame on desktop.
 const desktop = await getImage({ src: village, widths: [1280, 1600, 1920, 2560], format: 'webp' });

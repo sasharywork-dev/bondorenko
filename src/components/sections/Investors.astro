@@ -4,7 +4,8 @@ import { getImage } from 'astro:assets';
 import village from '../../assets/img/investors.jpg';
 import villageMobile from '../../assets/img/investors-mobile.jpg';
 import Button from '../ui/Button.astro';
-import { investors, LINK } from '../../data/content';
+import { getContent, LINK } from '../../data/content';
+const { investors } = getContent(Astro.currentLocale);
 
 const desktop = await getImage({ src: village, widths: [1280, 1920, 2560], format: 'webp' });
 const mobile = await getImage({ src: villageMobile, widths: [400, 800], format: 'webp' });

@@ -1,6 +1,6 @@
 ---
 // Text link. Pass the label WITHOUT the trailing arrow; set arrow to show "→".
-// Content strings in content.ts end with " →": use splitArrow() from ../../lib/text.
+// Localized content strings end with " →": use splitArrow() from ../../lib/text.
 // With an arrow, the last word and the arrow are kept on one line (no orphaned "→").
 interface Props { href?: string; arrow?: boolean; class?: string }
 const { href = '#', arrow = false, class: cls } = Astro.props;

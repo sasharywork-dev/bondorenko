@@ -1,6 +1,7 @@
 ---
 // Sticky WhatsApp button (below 480px only). No own Figma node; part of the mobile Hero spec (27:163).
-import { contacts, contactsSection } from '../../data/content';
+import { getContent } from '../../data/content';
+const { contacts, contactsSection } = getContent(Astro.currentLocale);
 import Icon from '../ui/Icon.astro';
 ---
 
