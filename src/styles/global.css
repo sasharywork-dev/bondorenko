@@ -34,6 +34,12 @@
   --pad: 1.25rem;
   --gap: 1.25rem;
 
+  /* Vertical spacing: section edges, header to content, major blocks, eyebrow to heading. */
+  --space-section: 12.5rem;
+  --space-head: 6.25rem;
+  --space-block: 3.125rem;
+  --space-eyebrow: 1.5rem;
+
   /* Type scale: max(floor, Figma px / 16). */
   --fs-display: max(calc(20px * var(--floor, 1)), 5.625rem); /* H1 / H2, lh 1.0 */
   --fs-h3: max(calc(20px * var(--floor, 1)), 2.5rem); /* card / step titles, lh 1.0 */
@@ -41,20 +47,22 @@
   --fs-l: max(calc(12px * var(--floor, 1)), 1.5625rem); /* descriptions, lh 1.2 */
   --fs-m: max(calc(12px * var(--floor, 1)), 1.015625rem); /* body, rows, links, buttons, lh 1.2 */
   --fs-s: max(calc(10px * var(--floor, 1)), 0.859375rem); /* consent */
-  --sec-pad: 8.75rem; /* section top/bottom padding */
 }
 
 @media (max-width: 479.98px) {
   :root, .mock {
     --pad: 1rem;
     --gap: 0.75rem;
+    --space-section: 6rem;
+    --space-head: 3rem;
+    --space-block: 2rem;
+    --space-eyebrow: 1rem;
     --fs-display: max(calc(20px * var(--floor, 1)), 2.5rem);
     --fs-h3: max(calc(20px * var(--floor, 1)), 1.5rem);
     --fs-h4: max(calc(20px * var(--floor, 1)), 1.375rem);
     --fs-l: max(calc(12px * var(--floor, 1)), 1rem);
     --fs-m: max(calc(12px * var(--floor, 1)), 0.875rem);
     --fs-s: max(calc(10px * var(--floor, 1)), 0.75rem);
-    --sec-pad: 5rem;
   }
 }
 

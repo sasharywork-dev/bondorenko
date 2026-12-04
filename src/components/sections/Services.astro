@@ -40,7 +40,7 @@ const cta = splitArrow(services.cta);
                 alt=""
                 class="sketch"
                 widths={[360, 563, 720, 1126]}
-                sizes="(max-width: 479.98px) calc(100vw - 8.205vw), (max-width: 1920px) 39.1vw, 751px"
+                sizes="(min-width: 480px) min(31.28vw, 601px), calc(100vw - 8.205vw)"
                 loading="lazy"
               />
               <span class="step-number" aria-hidden="true">{step.n}</span>
@@ -128,24 +128,21 @@ const cta = splitArrow(services.cta);
 
 <style>
   .services {
-    padding-block: var(--sec-pad);
+    padding-block: var(--space-section);
   }
 
   #services { position: relative; }
   #services::after { content: ''; position: absolute; inset: auto 0 0; border-bottom: 1px solid var(--line); }
 
-  .step-stack {
-    position: relative;
-    --intro-gap: 18.1875rem;
-  }
+  .step-stack { position: relative; }
 
-  .intro-track { margin-bottom: var(--intro-gap); }
+  .intro-track { margin-bottom: var(--space-head); }
 
   #services[data-stacking] { overflow: clip; }
   #services[data-stacking] .section-intro { padding-block: var(--pad); }
 
   .step-stack[data-pinned-intro] {
-    padding-top: calc(var(--stack-top) + var(--intro-gap));
+    padding-top: calc(var(--stack-top) + var(--space-head));
   }
 
   [data-pinned-intro] .intro-track {
@@ -175,7 +172,7 @@ const cta = splitArrow(services.cta);
 
   .heading {
     display: grid;
-    gap: 1.5rem;
+    gap: var(--space-eyebrow);
   }
 
   .intro-description {
@@ -190,7 +187,7 @@ const cta = splitArrow(services.cta);
     grid-template-areas:
       'title copy'
       'number image';
-    row-gap: 4rem;
+    row-gap: var(--space-block);
     padding-block: 1.25rem 3.5625rem;
   }
 
@@ -229,16 +226,14 @@ const cta = splitArrow(services.cta);
     justify-content: space-between;
     align-items: baseline;
     gap: 1.25rem;
-    padding-top: 4rem;
+    padding-top: var(--space-block);
   }
 
   @media (max-width: 479.98px) {
     #services::after { display: none; }
 
-    .step-stack { --intro-gap: 4.0625rem; }
     .section-intro { gap: 1rem; }
     #services[data-stacking] .section-intro { padding-block: 0; }
-    .heading { gap: 1rem; }
     .intro-description { justify-self: start; width: 100%; padding-top: 0; }
 
     .step-content {
@@ -269,7 +264,6 @@ const cta = splitArrow(services.cta);
     .estimate {
       flex-direction: column;
       gap: 0.75rem;
-      padding-top: 3.75rem;
     }
 
     .estimate p { font-size: var(--fs-l); }

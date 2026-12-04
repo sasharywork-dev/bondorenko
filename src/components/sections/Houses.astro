@@ -57,10 +57,10 @@ const reports = splitArrow(houses.link);
 
 <style>
   .houses {
-    padding-block: var(--sec-pad);
+    padding-block: var(--space-section);
   }
 
-  .section-intro { margin-bottom: 7.5rem; }
+  .section-intro { margin-bottom: var(--space-head); }
 
   .intro-copy {
     display: grid;
@@ -72,7 +72,7 @@ const reports = splitArrow(houses.link);
 
   .intro-copy :global(.link) { justify-self: start; }
 
-  .house-grid { row-gap: 2.5rem; }
+  .house-grid { row-gap: var(--space-block); }
 
   .forest { grid-row: span 2; }
 
@@ -120,12 +120,7 @@ const reports = splitArrow(houses.link);
   }
 
   @media (max-width: 479.98px) {
-    .houses { padding-block-start: 7.25rem; }
-
-    .section-intro {
-      gap: 1rem;
-      margin-bottom: 2.5rem;
-    }
+    .section-intro { gap: 1rem; }
 
     .intro-copy {
       gap: 1rem;

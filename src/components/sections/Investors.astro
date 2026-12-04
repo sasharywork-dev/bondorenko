@@ -48,7 +48,7 @@ const mobile = await getImage({ src: villageMobile, widths: [400, 800], format: 
   .band-bg img { object-fit: cover; object-position: 50% 50%; }
   .inner { display: grid; min-height: 100vh; min-height: 100svh; padding-block: 3.75rem 1.25rem; }
   .intro { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
-  .intro .eyebrow { color: rgb(255 255 255 / 0.8); margin-bottom: 1.5rem; }
+  .intro .eyebrow { color: rgb(255 255 255 / 0.8); margin-bottom: var(--space-eyebrow); }
   .caption { font-size: var(--fs-s); color: var(--white); text-shadow: 0 1px 3px rgb(0 0 0 / 0.6); }
   .panel { align-self: end; display: flex; flex-direction: column; gap: 2rem; padding: 2rem; background: var(--white); color: var(--ink); }
   .yield { font-size: 7.875rem; line-height: 0.9; margin-bottom: 0.75rem; white-space: nowrap; }
@@ -58,6 +58,7 @@ const mobile = await getImage({ src: villageMobile, widths: [400, 800], format: 
 
   @media (max-width: 479.98px) {
     .inner {
+      --space-eyebrow: 1.5rem; /* Preserve the spacing over the photo. */
       --panel-spacing: 1.25rem;
       --panel-spacing: clamp(0.75rem, calc(6svh - 1.9rem), 1.25rem);
       grid-template-columns: 1fr;

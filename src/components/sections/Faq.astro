@@ -95,8 +95,9 @@ const cta = splitArrow(faq.cta);
 </script>
 
 <style>
-  .inner { padding-block: calc(var(--sec-pad) - 3.25rem) var(--sec-pad); }
-  .eyebrow { margin-bottom: 1.5rem; }
+  .inner { padding-block: var(--space-section); }
+  .eyebrow { margin-bottom: var(--space-eyebrow); }
+  /* Align the first rule with the heading in the two-column layout. */
   .list { padding-top: 3.25rem; }
   details { border-top: 1px solid var(--line); }
   summary {
@@ -130,12 +131,10 @@ const cta = splitArrow(faq.cta);
     transform: scaleY(var(--sign-scale));
   }
   .answer { max-width: 36.25rem; padding-bottom: 1.5rem; }
-  .cta { margin-top: 2.5rem; }
+  .cta { margin-top: var(--space-block); }
 
   @media (max-width: 479.98px) {
-    .inner { padding-block: var(--sec-pad); }
-    .eyebrow { margin-bottom: 1rem; }
-    .list { padding-top: 2.5rem; }
+    .list { padding-top: var(--space-head); }
     summary { --summary-padding: 0.75rem; padding-top: 1.125rem; }
     details:last-of-type { border-bottom: 1px solid var(--line); }
     .answer { max-width: none; padding-bottom: 1.125rem; }

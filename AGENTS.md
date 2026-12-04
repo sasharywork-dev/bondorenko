@@ -1,6 +1,6 @@
 # Bondorenko landing — rules for agents
 
-Astro 7, static, one page, English only. Plain CSS (scoped `<style>` per component + `src/styles/global.css`). No Tailwind, no JS frameworks, no animations. JS only for the mobile menu toggle.
+Astro 7, static, one page, English only. Plain CSS (scoped `<style>` per component + `src/styles/global.css`). No Tailwind, no JS frameworks. Motion: GSAP 3.15 (ScrollTrigger, SplitText) — generic `data-reveal` / `data-reveal-stagger` / `data-parallax` in `src/lib/motion.ts` + `src/styles/motion.css`; section-specific animations (About fill, Services stack, FAQ accordion, Hero intro) live in each section's `<script>`. Always respect `prefers-reduced-motion` and keep content visible without JS.
 
 **Read first:** `design/SPEC.md` — per-section build spec (sizes, assets, behaviour). Where SPEC.md and this file disagree on **units, breakpoints or widths**, this file wins (SPEC.md predates the rem migration). `DESIGN.md` in the repo root and `../site/` are outdated — ignore them.
 
@@ -19,14 +19,19 @@ Astro 7, static, one page, English only. Plain CSS (scoped `<style>` per compone
 - **Full-bleed:** section background colours, background photos and horizontal divider lines must reach the viewport edges at any width (check 2400). Structure:
   `<section class="band …">` (full width, owns the bg colour) → optional `<div class="band-bg">` (absolute cover layer for photos) → `<div class="frame">content</div>`.
 - **Text floors.** Real copy must not shrink below readable size: body/links/buttons ≥ 12px, captions ≥ 10px, headings ≥ 20px. The type tokens in global.css already do this with `max(calc(Npx * var(--floor, 1)), Xrem)`; use them. For one-off sizes write the same pattern. Illustrations (map image, step sketches, big decorative numbers, the footer wordmark) scale freely — no floor.
-- If floored text no longer fits at narrow desktop widths (especially 480–1024), fix locally (allow wrapping, let a box grow in height, reduce a gap). Never let text overlap or overflow its block. **The desktop screenshots are the design reference at 80% scale. The 390px layout must stay pixel-identical to the mobile screenshots.**
+- If floored text no longer fits at narrow desktop widths (especially 480–1024), fix locally (allow wrapping, let a box grow in height, reduce a gap). Never let text overlap or overflow its block. **The desktop screenshots are the design reference at 80% scale. Use the mobile screenshots for the 390px layout, with vertical spacing set by the Foundation API.**
 
 ## Foundation API (global.css)
 - `.band`: full width, `overflow: hidden`, `isolation: isolate`. Put the bg colour here.
 - `.band-bg`: absolute cover layer, `z-index: -1` (above band colour, below content). Its `<img>` needs `width:100%; height:100%; object-fit:cover`.
 - `.frame`: `width: 100%; max-width: 1920px; margin-inline: auto; padding-inline: var(--pad)`. Don't add `.container` inside it. Full-bleed divider lines go outside `.frame` (or as a `.band` pseudo-element).
 - `.grid-2`: two equal columns separated by `--gap`, switching to one column below 480. `.mock` turns floors off.
-- Tokens (desktop rem / mobile rem / floor): display 6.25/3/32px · h3 3/1.75/20px · h4 2.5/1.75/20px · l 2/1.125/16px · m 1.4375/1/12px · s 1.125/0.875/11px · sec-pad 8.75/5 · pad 1.25/1 · gap 1.25/0.75.
+- Tokens (desktop rem / mobile rem / floor): display 6.25/3/32px · h3 3/1.75/20px · h4 2.5/1.75/20px · l 2/1.125/16px · m 1.4375/1/12px · s 1.125/0.875/11px · pad 1.25/1 · gap 1.25/0.75.
+- Vertical spacing tokens (desktop rem / mobile rem)
+  - `--space-section` 12.5 / 6 for top and bottom content section padding and footer top padding.
+  - `--space-head` 6.25 / 3 from a section header to its content.
+  - `--space-block` 3.125 / 2 between major blocks within a section.
+  - `--space-eyebrow` 1.5 / 1 from an eyebrow to its heading.
 - Unclassed text inherits the root size (about 4.27px at 480) with no floor — every piece of real copy needs a type class/token or a one-off `max(calc(Npx * var(--floor, 1)), Xrem)`.
 - Buttons are `nowrap` with floored text — check 480–1024 for overflow.
 
